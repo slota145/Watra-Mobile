@@ -2,6 +2,16 @@
 
 Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie czytaj w całości.
 
+## 15.12.2026 - Wydanie na itch.io: obrazki na stronę
+
+- Okładka 630x500 (`docs/itch/okladka.png`, narzędzie `tools/itch_cover.py`): pas tła menu - niebo, góry i gród
+  z ogniem - z logo Watry, powiększony 2x piksel w piksel.
+- 6 zrzutów do galerii (`docs/itch/zrzut_*.png`, narzędzie `tools/itch_shots.gd`): gród Ostoi, horda goblinów
+  z Młynkiem i widmowymi ostrzami, Wulkaniczne równiny z glewią ognia, Żmij Gorynycz zionący na postać z kataną,
+  Wieża Kościeja z deszczem włóczni, okno „Postać” z łupem; ten sam zestaw z angielskimi napisami
+  (`zrzut_en_*.png`, prośba autora). Postać „w połowie gry” (30. poziom, umiejętności, łup).
+- Paczka do przeglądarki zbudowana od nowa (z grodem) i sprawdzona w Chromium; instrukcja w `docs/ITCH.md`.
+
 ## 15.12.2026 - Wydanie na itch.io: ładny hub - gród Ostoi
 
 - Baza to teraz gród Ostoi w dzień (decyzje autora: układ ze szkicu, dzień, na razie bez mieszkańców w ruchu).

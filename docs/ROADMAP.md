@@ -56,8 +56,8 @@ Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustal
 - [x] **Wersja w przeglądarce** - zrobione 15.12.2026 (`docs/historia.md`, instrukcja `docs/ITCH.md`).
 - [x] ~~**Opinie i pomysły z gry**~~ - rezygnacja (decyzja autora 15.12.2026): gracze piszą w komentarzach na
   stronie itch.io (opis strony w `docs/ITCH.md` o to prosi).
-- [ ] **Strona na itch.io:** zrzuty ekranu, okładka 630x500, opis pl/en, pytania do graczy, plik .zip do wgrania,
-  instrukcja dla autora krok po kroku.
+- [x] **Strona na itch.io:** zrobione 15.12.2026 - okładka i 6 zrzutów w `docs/itch/`, opis i instrukcja
+  w `docs/ITCH.md`; wgranie na itch.io - autor.
 
 ## Pomysły autora (do zrobienia)
 
