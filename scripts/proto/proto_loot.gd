@@ -325,15 +325,10 @@ func _float_text(text: String, color: Color) -> void:
 	tween.tween_callback(label.queue_free)
 
 
-## Dźwięk przy przedmiocie (`pitch` < 0 - lekko losowa wysokość, inaczej ta).
+## Dźwięk przy przedmiocie (`pitch` < 0 - lekko losowa wysokość, inaczej ta). Gra w scenie (Fx.sound), nie
+## w przedmiocie - przedmiot znika sekundę po podniesieniu, a dźwięki legendy trwają ponad 2 s.
 func _play(stream: AudioStream, volume: float, pitch := -1.0) -> void:
-	var audio := AudioStreamPlayer.new()
-	audio.stream = stream
-	audio.volume_db = volume
-	audio.pitch_scale = randf_range(0.95, 1.1) if pitch < 0.0 else pitch
-	add_child(audio)
-	audio.play()
-	audio.finished.connect(audio.queue_free)
+	Fx.sound(self, stream, volume, randf_range(0.95, 1.1) if pitch < 0.0 else pitch)
 
 
 ## Słup światła nad przedmiotem (rysowany w kodzie): wysokość i szerokość według rzadkości, iskry unoszące się

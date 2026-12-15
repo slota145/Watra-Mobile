@@ -411,14 +411,9 @@ func _audio_hit() -> void:
 		_audio.play()
 
 
+## Dźwięk bossa w scenie (Fx.sound) - ryk przy śmierci gra do końca, choć boss znika wcześniej.
 func _sound(stream: AudioStream, db: float, pitch: float) -> void:
-	var p := AudioStreamPlayer.new()
-	p.stream = stream
-	p.volume_db = db
-	p.pitch_scale = pitch
-	add_child(p)
-	p.play()
-	p.finished.connect(p.queue_free)
+	Fx.sound(self, stream, db, pitch)
 
 
 func _face(dir: Vector2) -> void:

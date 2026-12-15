@@ -25,6 +25,7 @@ def squeak(seed: int) -> np.ndarray:
 	tone = np.sin(phase) + 0.35 * np.sin(2 * phase) + 0.15 * np.sin(3 * phase)
 	breath = rng.standard_normal(t.size) * 0.08
 	env = np.minimum(1, t / 0.012) * np.exp(-t / (dur * 0.45))
+	env *= np.clip((dur - t) / 0.05, 0, 1)  # wyciszenie ostatnich 50 ms - bez trzasku na końcu
 	sig = (tone + breath) * env
 	return sig / np.abs(sig).max() * 0.6
 

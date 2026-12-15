@@ -561,12 +561,7 @@ func level_up(level: int) -> void:
 	glow.z_index = 15
 	add_child(glow)
 	float_text(tr("Poziom %d!") % level, -62.0)
-	var sound := AudioStreamPlayer.new()
-	sound.stream = LEVEL_UP_SOUND
-	sound.volume_db = -4.0
-	add_child(sound)
-	sound.play()
-	sound.finished.connect(sound.queue_free)
+	Fx.sound(self, LEVEL_UP_SOUND, -4.0)  # gra do końca także przy oknie wyniku (pauza)
 	Input.vibrate_handheld(60)
 
 

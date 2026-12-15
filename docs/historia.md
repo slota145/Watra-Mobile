@@ -2,6 +2,18 @@
 
 Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie czytaj w całości.
 
+## 15.12.2026 - Wydanie na itch.io: ucięte dźwięki
+
+- **Pliki ucięte w pół dźwięku** (nowe narzędzie `python tools/sound_check.py` - ostatnie 20 ms głośniejsze niż 25%
+  szczytu): `chief_roar.ogg` (ryk bossów, ucięty już w Watrze jako `horde_roar` - 34% na końcu; wyciszenie ostatnich
+  0,6 s), `shrine_pray.ogg` (100% - wyciszenie 0,08 s), piski goblinów (12% - `tools/goblin_squeak.py` wycisza
+  ostatnie 50 ms, pliki wygenerowane od nowa). Teraz żaden plik nie jest ucięty.
+- **Dźwięki urywane przez grę:** odtwarzacz był dzieckiem węzła, który znikał - podniesiony przedmiot znika po 1 s,
+  a dźwięki legendy trwają 2,2-2,6 s; ryk ginącego bossa (2 s przy wysokości 0,65 = 3 s) ginął z bossem. Nowe
+  `Fx.sound(from, stream, db, pitch)` - odtwarzacz w scenie, `PROCESS_MODE_ALWAYS` (okno zwycięstwa pauzuje grę zaraz
+  po ryku), sam się usuwa. Używają go `ProtoLoot._play`, `ProtoChief._sound` (wszyscy bossowie) i awans postaci
+  (`ProtoHero`). Test `tests/test_sounds.gd`.
+
 ## 15.12.2026 - Wydanie na itch.io: tryb deweloperski w opcjach i okno „Twórcy”
 
 - **Tryb deweloperski domyślnie wyłączony** (decyzja autora): `Game.dev_mode` (`[general] dev_mode` w `settings.cfg`,

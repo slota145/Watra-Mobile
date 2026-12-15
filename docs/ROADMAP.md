@@ -37,7 +37,7 @@ Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustal
 - [x] **Wybór języka na starcie** i **pełne tłumaczenie** - zrobione 15.12.2026 (`docs/historia.md`).
 - [x] **Twórcy (credits)** i **tryb deweloperski w opcjach** - zrobione 15.12.2026 (`docs/historia.md`).
 - [ ] **Ładne menu główne:** nowy wygląd ekranu startowego (szczegóły do ustalenia z autorem).
-- [ ] **Ucięte dźwięki:** przegląd wszystkich dźwięków (27 plików) - które kończą się nagle albo urywają w grze.
+- [x] **Ucięte dźwięki** - zrobione 15.12.2026 (`docs/historia.md`); do sprawdzenia na telefonie przez autora.
 - [ ] **Wersja w przeglądarce:** eksport Web (bez wielu wątków, żeby działał na itch.io bez ustawień), sprawdzenie
   ładowania i płynności na telefonie; przycisk „Aktualizuj” (`Updater`) wyłączony w tej wersji. Apk obok do pobrania.
 - [ ] **Opinie i pomysły z gry:** okno „Wyślij opinię” w menu i pauzie. Gra nie może mieć klucza do GitHuba w sobie
