@@ -2,6 +2,28 @@
 
 Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie czytaj w całości.
 
+## 15.12.2026 - Wydanie na itch.io: wybór języka i pełne tłumaczenie na angielski
+
+- **Wybór języka:** `Game.language` (`[general] language` w `settings.cfg`, "" - niewybrany), `Game.set_language`;
+  `Game._ready` ustawia zapisany język (do wyboru - polski). Przy pierwszym uruchomieniu menu pokazuje
+  `scripts/ui/language_picker.gd` (`LanguagePicker`: nagłówek i dopisek w obu językach - `translations/pomijane.txt`,
+  przyciski 240x56 z nazwami z `Lang.LANGUAGES`, język telefonu pierwszy - `LanguagePicker.order`). Przycisk
+  „Język: %s” pod „Graj” otwiera wybór ponownie; po zmianie menu wczytuje się od nowa. Zmiana tylko w menu
+  (w lochu napisy ustawione w kodzie nie przełączyłyby się). Test `tests/test_language.gd`.
+- **Tłumaczenie:** z 121 do wszystkich 1515 napisów po angielsku. Najpierw nazwy (697: lochy, potwory, bossowie,
+  bronie, umiejętności, kamienie, statystyki) i nowa sekcja „Watra Mobile” w `translations/slowniczek.md`
+  (m.in. żar - embers, ruda - ore, odpryski - fragments, kamień szlachetny - jewel, Głębiny - the Depths, Zatopione
+  podziemia - Sunken Halls, Żmij Gorynycz - Zmey Gorynych, Dziad Mróz - Grandfather Frost, rozbij - shatter;
+  Kościej, Leszy, Wodnik, Swarożyc, Skarbnik, Strzybóg zostają), potem 727 zdań. `texts.py --validate`: 0 błędów.
+- **Napisy dotąd nie do przetłumaczenia:** wiadomości targu zapisywane jako dane i składane w obecnym języku
+  (`Market.news_text`, stare zapisy z gotowym napisem nadal się wczytują), odmiana odprysków i run przez `Lang.n`
+  (`proto_loot.gd`, `gem_picker.gd`, `arena.gd`), boss w „Nowy loch” (`Unlocks`, `Dungeons.boss_of`), przecinek
+  w liczbach tylko po polsku (`Gems`). `tools/texts.py` zbiera też formy `Lang.n` bez polskich liter, wzory
+  z liczbą i słowem, klucz `"short"`, pomija kod shaderów.
+- Sprawdzone zrzutami po angielsku (baza, umiejętności, przedmioty, kamienie, filtr, targ, wynik, statystyki,
+  drzewko, drabinka, aury, kowal) - napisy mieszczą się w oknach. Zrzuty: plik `test_settings.cfg` z
+  `language="en"` (narzędzia `*_shots.gd` czytają ustawienia testowe).
+
 ## 27.11.2026 - Rozruch: łatwiejszy początek, mocniejszy łuk i księga
 
 - **Zgłoszenie autora:** początek za trudny - łukiem i księgą prawie nic nie da się zabić, mieczem niewiele;

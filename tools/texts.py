@@ -10,7 +10,7 @@ Napis trafia do pliku, gdy:
   ("name": "przyjazny") albo w słowniku stałej o nazwie kończącej się na _NAMES (WEAPON_NAMES, także w kilku liniach),
 - jest elementem listy w stałej (const) i zaczyna się wielką literą ([["goblin", "Gobliny", 40]]),
 - w scenie jest tekstem kontrolki (text, tooltip_text, placeholder_text, title) albo nazwą bossa (boss_name).
-Pomija: komunikaty print/push_error/assert, ścieżki plików, napisy z translations/pomijane.txt (jeden na linię).
+Pomija: komunikaty print/push_error/assert, ścieżki plików, kod shaderów (shader_type), napisy z translations/pomijane.txt (jeden na linię).
 
 Uruchom: python tools/texts.py           - odświeża plik
          python tools/texts.py --check   - tylko wypisuje, ile napisów nie ma tłumaczenia (nic nie zapisuje)
@@ -303,6 +303,8 @@ def main():
         with open(SKIP_PATH, encoding="utf-8") as f:
             skip = {unescape(line.rstrip("\n")) for line in f if line.strip()}
     for text in skip:
+        found.pop(text, None)
+    for text in [t for t in found if "shader_type" in t]:  # kod shaderów w napisach (np. proto_elite.gd)
         found.pop(text, None)
     old = {}
     if os.path.exists(CSV_PATH):

@@ -34,10 +34,7 @@ tempo poziomów, trudność (siła +20%/poziom, obrażenia x1,5, gęściej, boss
 
 Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustalenia; każdy punkt to osobna sesja.
 
-- [ ] **Wybór języka na starcie:** przy pierwszym uruchomieniu okno z wyborem polski / angielski (zapis w ustawieniach),
-  potem zmiana w opcjach. Dziś gra nie ma wyboru języka (`Game` ustawia `Lang.DEFAULT`).
-- [ ] **Pełne tłumaczenie:** przegląd, czy wszystkie napisy idą przez `Lang.t`/`tr`, czy `teksty.csv` ma każde
-  tłumaczenie angielskie (`python tools/texts.py`), zrzuty ekranów po angielsku i szukanie polskich napisów.
+- [x] **Wybór języka na starcie** i **pełne tłumaczenie** - zrobione 15.12.2026 (`docs/historia.md`).
 - [ ] **Twórcy (credits):** ekran z menu - autor, Claude (Anthropic), narzędzia (Godot - licencja MIT wymaga wzmianki,
   SpriteKiln, PixelLab, grafiki z Watry), czcionki i dźwięki z licencjami. Sprawdzić licencje wszystkich zasobów.
 - [ ] **Tryb deweloperski:** w wersji publicznej domyślnie wyłączony, włączany w opcjach, żeby gracze mogli testować.
