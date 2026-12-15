@@ -63,7 +63,7 @@ func refresh() -> void:
 	if _game.market.is_empty():
 		_game.market_catch_up()
 	for line in _game.market.news.slice(0, 2):
-		label(content, line, 11, Color(0.6, 1.0, 0.6), true)
+		label(content, Market.news_text(line), 11, Color(0.6, 1.0, 0.6), true)
 	label(content, tr("Możesz wydać: %s (Szlify i inne runy po cenie skupu). Targ żyje także, gdy telefon leży.")
 			% Market.price_text(_game.market_wealth()), 11, DIM, true)
 	match tab:

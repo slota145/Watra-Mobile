@@ -638,7 +638,9 @@ func _make_hud() -> void:
 		hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(hint)
 		if Game.gold_converted != Vector2i.ZERO:  # stary zapis: złoto zamienione na runy i rudę (raz)
-			hint.text = tr("Złota już nie ma - zamieniono je na %d run i %d rudy żelaza (kowal, kupiec).") \
+			hint.text = Lang.n(Game.gold_converted.x, "Złota już nie ma - zamieniono je na %d runę i %d rudy żelaza (kowal, kupiec).",
+					"Złota już nie ma - zamieniono je na %d runy i %d rudy żelaza (kowal, kupiec).",
+					"Złota już nie ma - zamieniono je na %d run i %d rudy żelaza (kowal, kupiec).") \
 					% [Game.gold_converted.x, Game.gold_converted.y]
 			hint.add_theme_font_size_override("font_size", 13)
 			hint.add_theme_color_override("font_color", Color(1, 0.82, 0.4))
@@ -1515,7 +1517,8 @@ func _on_crystal_defended(at: Vector2, health: float) -> void:
 		_drop_reward({"gem": Gems.roll(level)}, at, 0.3 + 0.2 * i)
 	for i in DungeonGoals.crystal_runes(health):
 		_drop_reward({"rune": Runes.roll(level)}, at, 0.4 + 0.2 * i)
-	announce(tr("Kryształ obroniony! +%d odprysków") % shards, Color(1.0, 0.7, 0.35))
+	announce(Lang.n(shards, "Kryształ obroniony! +%d odprysk", "Kryształ obroniony! +%d odpryski",
+			"Kryształ obroniony! +%d odprysków") % shards, Color(1.0, 0.7, 0.35))
 
 
 ## Napis na środku ekranu (nad postacią) na chwilę: pojawienie się celu, dar kapliczki.

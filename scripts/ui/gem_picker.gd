@@ -462,7 +462,8 @@ func _upgrade_row(id: String, act: Callable) -> void:
 			effect = tr("Poziom %d -> %d: %s") % [Gems.level_of(id), Gems.level_of(next), Gems.short_text(next, skill)]
 		else:
 			effect = tr("Dokłada losową premię (%d -> %d).") % [Gems.level_of(id), Gems.level_of(id) + 1]
-		effect += "\n" + tr("Koszt: %d odprysków (masz %d).") % [cost, _game.shards]
+		effect += "\n" + Lang.n(cost, "Koszt: %d odprysk (masz %d).", "Koszt: %d odpryski (masz %d).",
+				"Koszt: %d odprysków (masz %d).") % [cost, _game.shards]
 		if not _game.can_afford_upgrade(id):
 			reason = tr("Za mało odprysków - rozbij niepotrzebne kamienie.")
 	var b := _row("upgrade", Gems.icon_of(id), tr("Ulepsz"), GOLD, effect, reason, tr("Ulepsz"))
@@ -482,7 +483,9 @@ func _upgrade_row(id: String, act: Callable) -> void:
 ## Wiersz „Rozbij”: jedna sztuka na odpryski, potwierdzenie drugim stuknięciem.
 func _shatter_row() -> void:
 	var key := "shatter"
-	var effect := tr("+%d odprysków (ulepszają kamienie)") % Gems.shard_value(gem)
+	var value := Gems.shard_value(gem)
+	var effect := Lang.n(value, "+%d odprysk (ulepszają kamienie)", "+%d odpryski (ulepszają kamienie)",
+			"+%d odprysków (ulepszają kamienie)") % value
 	var b := _row(key, Gems.icon_of(gem), tr("Rozbij sztukę"), Gems.color_of(gem), effect, "",
 			tr("Na pewno?") if armed == key else tr("Rozbij"))
 	b.pressed.connect(func() -> void:

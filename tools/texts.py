@@ -32,7 +32,7 @@ SKIP_PATH = os.path.join(ROOT, "translations", "pomijane.txt")
 POLISH = re.compile(r"[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]")
 CALL = re.compile(r"(?:\bLang\.t|\bLang\.n|(?<![\w.])tr|\.tr)\(\s*$")
 DICT_VALUE = re.compile(r"[\"'\w]\s*:\s*$")
-NAME_VALUE = re.compile(r"[\"']name[\"']\s*:\s*$")
+NAME_VALUE = re.compile(r"[\"'](?:name|short)[\"']\s*:\s*$")
 NAMES_CONST = re.compile(r"^const \w*_NAMES\b")
 LOG_CALL = re.compile(r"\b(print|prints|printerr|print_rich|push_error|push_warning|assert)\(|@export_group|@export_category|@export_subgroup")
 SCENE_PROP = re.compile(r"^(text|tooltip_text|placeholder_text|title) = \"")
@@ -84,13 +84,16 @@ def wordy(text):
     return words
 
 
-def wanted(text, before):
+def wanted(text, before, plural=False):
     if not text.strip() or "://" in text or re.search(r"\.(png|tscn|gd|ogg|wav|json|cfg|tres)$", text):
         return False
     words = wordy(text)
     if not words:
         return False
-    if CALL.search(before):
+    if plural or CALL.search(before):
+        return True
+    # wzór z liczbą i słowem ("+%d%% krytyka", "Anielski %s") - napis dla gracza, nie identyfikator ("item_%d")
+    if FORMAT.search(text) and " " in text.strip():
         return True
     if POLISH.search(text):
         return True
@@ -117,6 +120,8 @@ def scan_script(path, found):
     # stała *_NAMES w kilku liniach - wartości jej słownika to nazwy pokazywane graczowi
     in_names = False
     depth = 0
+    # poprzednie linie niedokończonej instrukcji (wywołanie Lang.n(...) w kilku liniach)
+    context, open_depth = "", 0
     for line in logical:
         if line.startswith("const "):
             in_const, depth = True, 0
@@ -126,15 +131,47 @@ def scan_script(path, found):
         if line.strip().startswith("#") or LOG_CALL.search(line):
             continue
         for text, before, after in literals(line):
+            # formy liczebnika w Lang.n(liczba, "…", "…", "…") - także druga i trzecia, bez polskich liter
+            plural = _open_plural(context + before)
             last = before.split("\n")[-1]
             # klucz słownika z wielkiej litery ("Surowce": [...]) - nazwa kategorii pokazywana graczowi
             key = after.lstrip().startswith(":") and text[:1].isupper() and bool(wordy(text)) and "://" not in text
             # element listy w stałej, z wielkiej litery ([["goblin", "Gobliny", ...]], ["all", "Wszystko"])
             listed = in_const and text[:1].isupper() and bool(wordy(text)) and re.search(r"[\[,]\s*$", last) is not None
             named = in_names and DICT_VALUE.search(last) is not None and bool(wordy(text))
-            if key or listed or named or wanted(text, last):
+            if key or listed or named or wanted(text, last, plural):
                 found.setdefault(text, set()).add(os.path.basename(path))
         depth += _brackets(line)
+        open_depth += _brackets(line)
+        context = context + line + "\n" if open_depth > 0 else ""
+        open_depth = max(open_depth, 0)
+
+
+def _open_plural(code):
+    """Czy kod kończy się wewnątrz nawiasu wywołania Lang.n(...) (bez napisów i komentarzy)."""
+    stack, quote, i = [], "", 0
+    while i < len(code):
+        c = code[i]
+        if quote:
+            if c == "\\":
+                i += 2
+                continue
+            if c == quote:
+                quote = ""
+        elif c == "#":
+            end = code.find("\n", i)
+            if end < 0:
+                break
+            i = end
+            continue
+        elif c in "\"'":
+            quote = c
+        elif c in "[{(":
+            stack.append(c == "(" and code[:i].rstrip().endswith("Lang.n"))
+        elif c in "]})" and stack:
+            stack.pop()
+        i += 1
+    return any(stack)
 
 
 def _brackets(line):
