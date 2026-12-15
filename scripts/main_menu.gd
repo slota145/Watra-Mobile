@@ -1,10 +1,15 @@
 extends Control
-## Ekran startowy: tytuł, hasło gry, „Graj” (prototyp walki), aktualizacja wersji testowej i numer wersji.
+## Ekran startowy: tło z grodem o zmierzchu (wygenerowane przez autora w Gemini w stylu tła menu Watry,
+## docs/referencje/menu_tlo_gemini.jpg -> assets/menu/background.png 360x800, przycięte do ekranu), logo z Watry
+## z płomieniami, żywe ognisko (MenuFire), hasło gry, „Graj” (prototyp walki), aktualizacja wersji testowej i numer wersji.
 ## „Aktualizuj” pojawia się tylko w wyeksportowanej grze (Updater.enabled): menu samo sprawdza, czy jest
 ## nowa kompilacja, a przycisk pobiera paczkę z grą (kilka MB zamiast całego apk).
 ## Przy pierwszym uruchomieniu (język niewybrany) najpierw wybór języka (LanguagePicker); przycisk języka pod „Graj”
 ## otwiera go ponownie, a po zmianie menu wczytuje się od nowa, żeby wszystkie napisy były w nowym języku.
 ## „Twórcy” - okno CreditsWindow (autorzy, narzędzia, dźwięki, licencje silnika).
+
+## Ognisko na obrazku tła (assets/menu/background.png, 360x800) - ułamek szerokości i wysokości obrazka.
+const FIRE_UV := Vector2(0.5, 0.572)
 
 ## „Graj” otwiera wybór postaci (CharacterSelect, wiele postaci); wybrana postać wchodzi do bazy (prototyp).
 const PROTOTYPE_SCENE := "res://scenes/prototype.tscn"
@@ -15,6 +20,8 @@ var credits_button: Button
 var credits: CreditsWindow
 var characters: CharacterSelect
 var languages: LanguagePicker
+## Żywe ognisko na tle (iskry i migotanie) w miejscu ogniska na obrazku.
+var fire: MenuFire
 
 @onready var _play: Button = %Play
 @onready var _version: Label = %Version
@@ -28,23 +35,31 @@ func _ready() -> void:
 	characters.play.connect(_on_character)
 	$SafeArea.add_child(characters)
 	update_button = Button.new()
-	update_button.custom_minimum_size = Vector2(200, 44)
+	update_button.custom_minimum_size = Vector2(220, 44)
 	update_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	update_button.pressed.connect(_on_update_pressed)
 	_play.add_sibling(update_button)
+	var row := HBoxContainer.new()  # „Język” i „Twórcy” obok siebie - niżej, nie zasłaniają grodu na tle
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 8)
+	update_button.add_sibling(row)
 	language_button = Button.new()
 	language_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # wzór tłumaczony niżej
 	language_button.text = tr("Język: %s") % Lang.LANGUAGES.get(Lang.current(), "")
-	language_button.custom_minimum_size = Vector2(200, 44)
-	language_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	language_button.custom_minimum_size = Vector2(156, 44)
 	language_button.pressed.connect(open_languages)
-	update_button.add_sibling(language_button)
+	row.add_child(language_button)
 	credits_button = Button.new()
 	credits_button.text = tr("Twórcy")
-	credits_button.custom_minimum_size = Vector2(200, 44)
-	credits_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	credits_button.custom_minimum_size = Vector2(156, 44)
 	credits_button.pressed.connect(open_credits)
-	language_button.add_sibling(credits_button)
+	row.add_child(credits_button)
+	for b: Button in [_play, update_button, language_button, credits_button]:
+		_style(b, b == _play)
+	fire = MenuFire.new()
+	%Background.add_child(fire)
+	%Background.resized.connect(_place_fire)
+	_place_fire.call_deferred()
 	if Game.language == "":
 		open_languages()
 	_show_version()
@@ -63,6 +78,37 @@ func _show_version() -> void:
 	_version.text = tr("Wersja %s") % Game.version()
 	if Updater.build > 0:
 		_version.text += " " + tr("(kompilacja %d)") % Updater.build
+
+
+## Ognisko w miejscu ogniska na tle: tło wypełnia ekran z zachowaniem proporcji (przycięte po bokach albo
+## u góry i dołu), więc pozycja liczona jak w TextureRect (STRETCH_KEEP_ASPECT_COVERED).
+func _place_fire() -> void:
+	var bg: TextureRect = %Background
+	var tex := bg.texture.get_size()
+	var scale := maxf(bg.size.x / tex.x, bg.size.y / tex.y)
+	var offset := (bg.size - tex * scale) / 2.0
+	fire.position = offset + FIRE_UV * tex * scale
+	fire.scale = Vector2.ONE * scale
+
+
+## Przycisk menu: ciemny, półprzezroczysty (widać las pod spodem), złota ramka; „Graj” wyraźniejszy.
+static func _style(b: Button, main: bool) -> void:
+	var gold := Color(1, 0.78, 0.35)
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(0.1, 0.06, 0.07, 0.86 if state != "pressed" else 0.95)
+		if state == "hover":
+			box.bg_color = Color(0.16, 0.1, 0.09, 0.9)
+		box.border_color = Color(gold, 0.9 if main else 0.55)
+		box.set_border_width_all(2 if main else 1)
+		box.set_corner_radius_all(4)
+		box.set_content_margin_all(6)
+		if state == "focus":
+			box.draw_center = false
+		b.add_theme_stylebox_override(state, box)
+	b.add_theme_color_override("font_color", gold if main else Color(1, 0.92, 0.78))
+	b.add_theme_color_override("font_hover_color", gold)
+	b.add_theme_color_override("font_pressed_color", Color(1, 0.95, 0.8))
 
 
 func _on_play() -> void:

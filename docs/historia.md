@@ -2,6 +2,20 @@
 
 Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie czytaj w całości.
 
+## 15.12.2026 - Wydanie na itch.io: ładne menu główne
+
+- **Tło:** autor wygenerował w Gemini pionowe tło w stylu tła menu Watry (prompt z sesji: gród z palisadą i dwiema
+  wieżami na wzgórzu, ognisko na placu, mgła, góry o zmierzchu, ciemny las po bokach i na dole; tło Watry jako wzór).
+  Oryginał 1159x2576: `docs/referencje/menu_tlo_gemini.jpg`; w grze `assets/menu/background.png` 360x800 (zmniejszenie
+  BOX; ograniczenie palety do 64 kolorów psuło ciepłe światło ogniska). `TextureRect` z `STRETCH_KEEP_ASPECT_COVERED` -
+  na 16:9 przycięte u góry i dołu po 80 px, gród zostaje widoczny.
+- **Logo** z płomieniami z Watry (`assets/menu/logo.png`, 158x62 x2) zamiast napisu i ikony; hasło z obrysem.
+- **Przyciski** na dole nad lasem: „Graj” (220x56) i w jednym rzędzie „Język” i „Twórcy” (156x44) - nie zasłaniają
+  grodu na 16:9; ciemne półprzezroczyste ze złotą ramką (`main_menu._style`).
+- **Żywe ognisko** `scripts/ui/menu_fire.gd` (`MenuFire`): migocząca poświata (gradient, mieszanie addytywne, dwie fale
+  + losowość) i 14 iskier `CPUParticles2D` lecących w górę z lekkim wiatrem. Pozycja z `FIRE_UV` (0,5; 0,572 obrazka)
+  przeliczana jak w `TextureRect` cover (`main_menu._place_fire`, także przy zmianie rozmiaru).
+
 ## 15.12.2026 - Wydanie na itch.io: wersja w przeglądarce
 
 - **Eksport „Web - itch.io”** (`export_presets.cfg`, preset 1): wariant bez wielu wątków (`variant/thread_support`

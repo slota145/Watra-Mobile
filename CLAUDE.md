@@ -45,7 +45,7 @@ bez żargonu, i podawaj gotowe komendy do skopiowania. W odpowiedziach używaj f
 - `scripts/`: logika. `game.gd` (autoload `Game`: wersja, zmiana sceny, zapis gry - żar Watry, przebity poziom lochu; wiele postaci -
   plik na postać w `user://characters/`, tryb deweloperski w zapisie postaci, wspólna skrzynia `user://shared_stash.json` poza SSF), `main_menu.gd` (ekran startowy;
   „Graj” - wybór postaci `scripts/ui/character_select.gd`; wybór języka `scripts/ui/language_picker.gd` - przy pierwszym
-  uruchomieniu i z przycisku, `Game.language`; okno „Twórcy” `scripts/ui/credits_window.gd` - autorzy, źródła, licencje),
+  uruchomieniu i z przycisku, `Game.language`; okno „Twórcy” `scripts/ui/credits_window.gd` - autorzy, źródła, licencje; tło `assets/menu/` z żywym ogniskiem `scripts/ui/menu_fire.gd`),
   `lang.gd` (tłumaczenia), `scripts/ui/` (interfejs, `safe_area.gd`; `touch_ui.gd` - czy dotyk trafia w przycisk, a nie w rzecz w świecie pod nim).
 - `scripts/proto/`: prototyp walki (`arena.gd` - polana i interfejs, `proto_hero.gd` - postać, `proto_weapon.gd` -
   lewitujący miecz, `proto_target.gd` - wspólna baza celów miecza, `proto_dummy.gd` - kukła, `proto_goblin.gd` - goblin Hordy, `proto_goblin_archer.gd` - goblin łucznik (od 2. poziomu, strzały `proto_arrow.gd`), `proto_goblin_brute.gd` - goblin osiłek (od 3. poziomu, cios w ziemię z kołem), `proto_elite.gd` - elita goblina (cechy, poświata, napis; dane w `scripts/elites.gd`),

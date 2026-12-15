@@ -36,9 +36,7 @@ Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustal
 
 - [x] **Wybór języka na starcie** i **pełne tłumaczenie** - zrobione 15.12.2026 (`docs/historia.md`).
 - [x] **Twórcy (credits)** i **tryb deweloperski w opcjach** - zrobione 15.12.2026 (`docs/historia.md`).
-- [ ] **Ładne menu główne:** pionowe tło w stylu tła menu Watry (`assets/menu/background.png` w Watrze - gród
-  z palisadą o zmierzchu, las, góry, mgła) - autor generuje je w Gemini z tłem Watry jako wzorem; logo „WATRA”
-  w płomieniach z Watry (`assets/menu/logo.png`); w grze dochodzą żywe detale (iskry, migotanie ognia).
+- [x] **Ładne menu główne** - zrobione 15.12.2026 (`docs/historia.md`).
 - [ ] **Ładny hub (baza):** przed udostępnieniem (prośba autora 15.12.2026) - szczegóły do ustalenia z autorem.
   Watra ma 196 grafik wioski (`assets/village/`: chaty, kuźnia, kaplica, palisada z wieżami, stragany, drobiazgi).
 - [x] **Ucięte dźwięki** - zrobione 15.12.2026 (`docs/historia.md`); do sprawdzenia na telefonie przez autora.
