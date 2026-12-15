@@ -280,6 +280,9 @@ var speed_mult := 1.0
 var crit_chance := HeroStats.CRIT_CHANCE / 100.0
 var crit_mult := HeroStats.CRIT_DAMAGE / 100.0
 var elite_mult := 1.0
+## Zwykłe cięcie miecza bije bossów i elity mocniej (pomiar botem 15.12.2026: miecz bił bossów ~2x dłużej niż łuk
+## i księga, bo musi stać tuż przy nich; decyzja autora - +25%).
+const STRIKE_TOUGH := 1.25
 var cooldown_cut := 0.0
 ## Premia przedmiotów: o tyle procent większy obszar cięć i umiejętności (dodaje się do kamienia Szerokość).
 var area_bonus := 0.0
@@ -865,7 +868,7 @@ func _exit_tree() -> void:
 
 ## Usuwa węzły efektów z `v` (węzeł, lista albo słownik - wpis efektu); pomija cele i postać.
 static func _free_fx(v: Variant) -> void:
-	if v is Object:
+	if typeof(v) == TYPE_OBJECT:  # `is Object` na zwolnionym już węźle (np. cel strzały) zgłaszało błąd
 		if is_instance_valid(v) and v is Node and not (v is ProtoTarget or v is ProtoHero):
 			(v as Node).queue_free()
 	elif v is Array:
@@ -964,7 +967,7 @@ func _deal(t: ProtoTarget, amount: int, from: Vector2, skill: String) -> void:
 		amount = roundi(amount * (1.0 + fire_convert_bonus))
 		t.color_next = Elements.color_of(Elements.FIRE)
 	if _tough(t):
-		amount = roundi(amount * elite_mult)
+		amount = roundi(amount * elite_mult * (STRIKE_TOUGH if skill == Skills.STRIKE else 1.0))
 	if t.pride > 0.0:  # Piętno Czarnoboga
 		amount = roundi(amount * (1.0 + t.pride))
 	var mult := 1.0 + Gems.skill_power(sockets, "focus") / 100.0  # Skupienie

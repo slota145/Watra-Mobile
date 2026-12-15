@@ -17,7 +17,8 @@ extends ProtoChief
 ## (`wodnik_geyser`) i aura kropli wokół Wodnika przez całą zapowiedź ataku (`wodnik_aura`).
 
 const WODNIK_SCENE := "res://assets/spritekiln/wodnik/wodnik.tscn"
-const WODNIK_HP := 800
+## 800 do 15.12.2026 - pomiar botem: Wodnik na 6. poziomie był dużo trudniejszy niż Wódz na 5. (decyzja autora: mniej zdrowia).
+const WODNIK_HP := 680
 const KEEP_DISTANCE := 70.0
 ## Z jakiej odległości używa ataków (dalej - podchodzi).
 const ATTACK_RANGE := 120.0

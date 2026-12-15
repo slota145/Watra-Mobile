@@ -35,7 +35,7 @@ const DATA := {
 	"strike": {
 		"name": "Zwykły cios", "icon": preload("res://assets/watra/iron_sword_icon.png"),
 		"mana": 0, "cooldown": 0.0, "weapon": "sword", "mastery": 1, "main": true, "range": 48.0, "power": 1.0,
-		"description": "Miecz tnie po łuku najbliższego wroga.",
+		"description": "Miecz tnie po łuku najbliższego wroga. Bossowie i elity dostają o 25% więcej.",
 	},
 	"whirl": {
 		"name": "Młynek", "icon": preload("res://assets/watra/skills/whirlwind.png"),

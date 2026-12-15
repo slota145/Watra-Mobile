@@ -39,6 +39,19 @@ Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustal
 - [x] **Ładne menu główne** - zrobione 15.12.2026 (`docs/historia.md`).
 - [ ] **Ładny hub (baza):** przed udostępnieniem (prośba autora 15.12.2026) - szczegóły do ustalenia z autorem.
   Watra ma 196 grafik wioski (`assets/village/`: chaty, kuźnia, kaplica, palisada z wieżami, stragany, drobiazgi).
+- [ ] **Przegląd balansu** (prośba autora 15.12.2026): początek nie za trudny, a później postać bez przedmiotów,
+  kamieni itp. nie może przechodzić lochów. Pomiary botem `tools/balance_sim.gd` (tabela `tools/balance_table.py`);
+  zmiany liczb dopiero po pokazaniu autorowi wyników.
+  **Pomiar 15.12.2026** (bot = przeciętny gracz, do 4 prób na poziom; „łup” = zakłada lepsze przedmioty, żar w
+  umiejętności, talizmany i aury, bez kamieni, kowala i targu): goła postać utyka na 5. (łuk, księga) i 6. (miecz)
+  poziomie; z łupem miecz dochodzi do 7.-10., łuk do 11.-15., księga do 15. Poziomy 1-3 przechodzą wszyscy za
+  pierwszym razem (wyprawa 3,5-4,5 min). Miecz bije bossów ok. 2x dłużej niż łuk i księga (L5: 94 s / 62 s / 70 s,
+  Wodnik L6: 166 s / 58 s / 68 s) i ma najmniej zapasu zdrowia. Poziom postaci rośnie wolniej niż loch (loch 15 -
+  postać 12-14). Bot nie zna specjalnych ataków bossów od Katakumb w górę, więc ściany od 12. poziomu są zawyżone.
+  **Decyzje autora (15.12.2026):** miecz +25% zwykłym cięciem w bossów i elity, Wodnik mniej zdrowia (800 -> 680)
+  - zrobione (`docs/historia.md`); gołej postaci nie zmieniamy. Autor przechodzi 1. poziom w 2-3 min (bot ~4 min),
+  więc bot gra ostrożniej niż gracz. Do zrobienia dalej: nauczyć bota ataków bossów od Katakumb w górę i zmierzyć
+  późniejsze lochy (np. z `postac=` i gotowym ekwipunkiem).
 - [x] **Ucięte dźwięki** - zrobione 15.12.2026 (`docs/historia.md`); do sprawdzenia na telefonie przez autora.
 - [x] **Wersja w przeglądarce** - zrobione 15.12.2026 (`docs/historia.md`, instrukcja `docs/ITCH.md`).
 - [x] ~~**Opinie i pomysły z gry**~~ - rezygnacja (decyzja autora 15.12.2026): gracze piszą w komentarzach na
