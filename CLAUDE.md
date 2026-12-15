@@ -170,7 +170,7 @@ Instrukcje SpriteKiln są w bloku na końcu tego pliku (generuje go `spritekiln 
   gałęzi z pracą ostrzega. Gdy pisze „UWAGA”, najpierw `git fetch origin main && git merge --no-edit origin/main`.
   Przed każdym PR sprawdź `git fetch origin main && git merge-base --is-ancestor origin/main HEAD && echo aktualna`.
 - **Po każdym scaleniu do `main`** uruchom `tools/publish_apk.sh` (buduje apk i paczkę `game.pck`, nadpisuje gałąź `apk`)
-  i daj znać autorowi: zwykle wystarczy przycisk „Aktualizuj” w menu gry; gdy podbito `APK_LEVEL`, podaj link do
+  (też paczkę na itch.io `WatraMobile-web.zip` - link https://github.com/slota145/Watra-Mobile/raw/apk/WatraMobile-web.zip) i daj znać autorowi: zwykle wystarczy przycisk „Aktualizuj” w menu gry; gdy podbito `APK_LEVEL`, podaj link do
   pełnej gry: https://github.com/slota145/Watra-Mobile/raw/apk/WatraMobile.apk (prośba autora).
 - Gdy autor ma u siebie lokalne commity, `git pull` otwiera vima. Podpowiadaj wtedy `git pull --no-edit origin main`.
 - Po pobraniu zmian polecaj `powershell -ExecutionPolicy Bypass -File aktualizuj.ps1` (pull + import zasobów;

@@ -5,11 +5,14 @@
 # rozmiar i SHA-256 paczki) - z nich korzysta przycisk „Aktualizuj” w menu gry (Updater).
 # Gałąź `apk` ma zawsze jeden commit i jest nadpisywana (force push), żeby repozytorium
 # nie puchło o 28 MB przy każdej wersji. Uruchamiaj po każdym scaleniu do main.
+# Obok leży też WatraMobile-web.zip (tools/build_web.sh) - paczka do wgrania na itch.io, bo kafelka z plikiem
+# autor nie mógł pobrać: https://github.com/slota145/Watra-Mobile/raw/apk/WatraMobile-web.zip
 # Użycie: tools/publish_apk.sh
 set -euo pipefail
 
 project="$(cd "$(dirname "$0")/.." && pwd)"
 "$project/tools/build_android.sh"
+"$project/tools/build_web.sh"
 
 version="$(grep -m1 '^config/version=' "$project/project.godot" | cut -d'"' -f2)"
 commit="$(git -C "$project" rev-parse --short HEAD)"
@@ -17,7 +20,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
 git init -q -b apk
-cp "$project/build/WatraMobile.apk" "$project/build/game.pck" .
+cp "$project/build/WatraMobile.apk" "$project/build/game.pck" "$project/build/WatraMobile-web.zip" .
 build="$(git -C "$project" rev-list --count HEAD)"
 apk_level="$(grep -m1 '^const APK_LEVEL' "$project/scripts/updater.gd" | grep -o '[0-9]\+')"
 printf '{"build": %d, "commit": "%s", "apk": %d, "size": %d, "sha256": "%s"}\n' "$build" "$commit" "$apk_level" \
@@ -27,6 +30,7 @@ cat > README.md <<TXT
 
 Wersja $version, kompilacja $build (kod: $commit). Pobierz \`WatraMobile.apk\` na telefonie, otwórz i zainstaluj.
 Kolejne wersje gra pobiera sama (przycisk „Aktualizuj” w menu: game.pck + version.json).
+\`WatraMobile-web.zip\` - wersja w przeglądarce do wgrania na itch.io (docs/ITCH.md).
 Ta gałąź trzyma tylko najnowsze pliki (bez kodu gry).
 TXT
 git add -A
@@ -38,3 +42,4 @@ for i in 1 2 3 4; do
     sleep $((2 ** i))
 done
 echo "Gotowe: https://github.com/slota145/Watra-Mobile/raw/apk/WatraMobile.apk"
+echo "Itch.io: https://github.com/slota145/Watra-Mobile/raw/apk/WatraMobile-web.zip"

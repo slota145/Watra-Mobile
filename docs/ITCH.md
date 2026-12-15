@@ -8,6 +8,9 @@ Wczesna wersja gry w przeglądarce na itch.io (plan: `docs/ROADMAP.md`, „Wydan
 tools/build_web.sh
 ```
 
+Paczkę buduje też `tools/publish_apk.sh` (po każdym scaleniu do main) i kładzie na gałęzi `apk` - autor pobiera ją
+z https://github.com/slota145/Watra-Mobile/raw/apk/WatraMobile-web.zip .
+
 Wynik: `build/WatraMobile-web.zip` (około 21 MB; `index.html` w głównym folderze paczki - tego wymaga itch.io).
 Ustawienia eksportu: „Web - itch.io” w `export_presets.cfg` - wariant bez wielu wątków (działa bez
 SharedArrayBuffer), bez map normalnych SpriteKiln (gra nie ma świateł 2D, paczka mniejsza o połowę).
