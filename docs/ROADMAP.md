@@ -30,6 +30,29 @@ tempo poziomów, trudność (siła +20%/poziom, obrażenia x1,5, gęściej, boss
    sterowanie dotykiem).
 5. **Interfejs dotykowy:** wspólny styl przycisków (duże pola do stukania, min. 44 px gry), wibracje przy trafieniu.
 
+## Wydanie na itch.io (plan autora z 15.12.2026)
+
+Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustalenia; każdy punkt to osobna sesja.
+
+- [ ] **Wybór języka na starcie:** przy pierwszym uruchomieniu okno z wyborem polski / angielski (zapis w ustawieniach),
+  potem zmiana w opcjach. Dziś gra nie ma wyboru języka (`Game` ustawia `Lang.DEFAULT`).
+- [ ] **Pełne tłumaczenie:** przegląd, czy wszystkie napisy idą przez `Lang.t`/`tr`, czy `teksty.csv` ma każde
+  tłumaczenie angielskie (`python tools/texts.py`), zrzuty ekranów po angielsku i szukanie polskich napisów.
+- [ ] **Twórcy (credits):** ekran z menu - autor, Claude (Anthropic), narzędzia (Godot - licencja MIT wymaga wzmianki,
+  SpriteKiln, PixelLab, grafiki z Watry), czcionki i dźwięki z licencjami. Sprawdzić licencje wszystkich zasobów.
+- [ ] **Tryb deweloperski:** w wersji publicznej domyślnie wyłączony, włączany w opcjach, żeby gracze mogli testować.
+  Dziś wybiera się go przy tworzeniu postaci (`ch.dev`).
+- [ ] **Ładne menu główne:** nowy wygląd ekranu startowego (szczegóły do ustalenia z autorem).
+- [ ] **Ucięte dźwięki:** przegląd wszystkich dźwięków (27 plików) - które kończą się nagle albo urywają w grze.
+- [ ] **Wersja w przeglądarce:** eksport Web (bez wielu wątków, żeby działał na itch.io bez ustawień), sprawdzenie
+  ładowania i płynności na telefonie; przycisk „Aktualizuj” (`Updater`) wyłączony w tej wersji. Apk obok do pobrania.
+- [ ] **Opinie i pomysły z gry:** okno „Wyślij opinię” w menu i pauzie. Gra nie może mieć klucza do GitHuba w sobie
+  (każdy by go wyciągnął), więc wysyła tekst do małego darmowego pośrednika (np. Cloudflare Worker) z ochroną przed
+  spamem, a on zakłada zgłoszenie (issue) w repozytorium z etykietą `opinia`. Repozytorium jest publiczne, więc
+  zgłoszenia są widoczne dla wszystkich - gracz musi to wiedzieć w oknie.
+- [ ] **Strona na itch.io:** zrzuty ekranu, okładka 630x500, opis pl/en, pytania do graczy, plik .zip do wgrania,
+  instrukcja dla autora krok po kroku.
+
 ## Pomysły autora (do zrobienia)
 
 - [ ] **Broń zapasowa i doganianie mistrzostwa (zrobione 26.11.2026, `docs/historia.md`; do oceny na telefonie: czy
