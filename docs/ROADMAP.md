@@ -36,13 +36,15 @@ Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustal
 
 - [x] **Wybór języka na starcie** i **pełne tłumaczenie** - zrobione 15.12.2026 (`docs/historia.md`).
 - [x] **Twórcy (credits)** i **tryb deweloperski w opcjach** - zrobione 15.12.2026 (`docs/historia.md`).
-- [ ] **Ładne menu główne:** nowy wygląd ekranu startowego (szczegóły do ustalenia z autorem).
+- [ ] **Ładne menu główne:** pionowe tło w stylu tła menu Watry (`assets/menu/background.png` w Watrze - gród
+  z palisadą o zmierzchu, las, góry, mgła) - autor generuje je w Gemini z tłem Watry jako wzorem; logo „WATRA”
+  w płomieniach z Watry (`assets/menu/logo.png`); w grze dochodzą żywe detale (iskry, migotanie ognia).
+- [ ] **Ładny hub (baza):** przed udostępnieniem (prośba autora 15.12.2026) - szczegóły do ustalenia z autorem.
+  Watra ma 196 grafik wioski (`assets/village/`: chaty, kuźnia, kaplica, palisada z wieżami, stragany, drobiazgi).
 - [x] **Ucięte dźwięki** - zrobione 15.12.2026 (`docs/historia.md`); do sprawdzenia na telefonie przez autora.
 - [x] **Wersja w przeglądarce** - zrobione 15.12.2026 (`docs/historia.md`, instrukcja `docs/ITCH.md`).
-- [ ] **Opinie i pomysły z gry:** okno „Wyślij opinię” w menu i pauzie. Gra nie może mieć klucza do GitHuba w sobie
-  (każdy by go wyciągnął), więc wysyła tekst do małego darmowego pośrednika (np. Cloudflare Worker) z ochroną przed
-  spamem, a on zakłada zgłoszenie (issue) w repozytorium z etykietą `opinia`. Repozytorium jest publiczne, więc
-  zgłoszenia są widoczne dla wszystkich - gracz musi to wiedzieć w oknie.
+- [x] ~~**Opinie i pomysły z gry**~~ - rezygnacja (decyzja autora 15.12.2026): gracze piszą w komentarzach na
+  stronie itch.io (opis strony w `docs/ITCH.md` o to prosi).
 - [ ] **Strona na itch.io:** zrzuty ekranu, okładka 630x500, opis pl/en, pytania do graczy, plik .zip do wgrania,
   instrukcja dla autora krok po kroku.
 
