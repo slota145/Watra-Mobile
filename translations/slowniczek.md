@@ -154,3 +154,76 @@ o ujednolicenie tłumaczeń w `translations/teksty.csv`.
 | osłona (zbieracza) | escort |
 | zadanie główne, zadanie poboczne, dziennik | main quest, side quest, journal |
 | Władca Hordy, Pomrok, Pogromca Hordy, cień boga | Lord of the Horde, Gloom, Horde Slayer, shade of a god |
+
+## Watra Mobile
+
+Nazwy z gry na telefon (ustalone przy pierwszym tłumaczeniu, grudzień 2026). Gdzie różnią się od Watry, obowiązują tu.
+
+| Polski | Angielski |
+|---|---|
+| Głębiny, Głębia N, Czarna Watra | the Depths, Depth N, Black Watra |
+| Odłamek Nawii / Odłamki Nawii | Nawia Shard / Nawia Shards |
+| ruda, ruda żelaza, odpryski (kamieni), esencje (unikatów) | ore, iron ore, fragments, essences |
+| runy (Szlifu, Przekucia, Przydania, Wyniesienia, Zmiany, Pieczęci, Bogów, Odnowy) | runes (Rune of Honing, Reforging, Augment, Ascension, Change, Sealing, the Gods, Renewal); skróty: Honing, Reforge, Augment, Ascension, Change, Seal, Gods, Renewal |
+| Klucz Runiczny, Dłuto Jubilera, Pieczęć Oręża | Rune Key, Jeweler's Chisel, Weapon Seal |
+| Klucz do Gniazda Żmija, Pogorzelisko | Key to the Zmey's Nest, Ashlands |
+| pieczęć (zawsze) | seal |
+| kamień (umiejętności), kamień unikalny, kamień szlachetny (rubin, szafir, szmaragd, onyks), gniazdo | gem, unique gem, jewel (ruby, sapphire, emerald, onyx), socket |
+| „Kamień X” (unikalne) | „X Gem” (Echo Gem, Reaper Gem) |
+| kamienie „rzuć, gdy…”: Odwet, Przebłysk, Stypa | Retaliation, Flash, Wake |
+| aura, rezerwacja many | aura, mana reservation |
+| talizman | talisman |
+| przedmiot unikalny (unikat), Zwykły / Magiczny / Rzadki / Legendarny | Unique, Common / Magic / Rare / Legendary |
+| premia, stopień premii (T1-T7), ponad widełki, ocena (gwiazdki), potencjał kowalski | modifier, modifier tier, above range, rating, forge potential |
+| filtr łupu, rozbijać / rozbij, Automat | loot filter, shatter, Auto |
+| mistrzostwo (broni), Pamięć oręża, broń zapasowa | mastery, Weapon Memory, spare weapon |
+| drzewko lochów, drabinka odblokowań, modyfikatory lochów | dungeon tree, unlock ladder, dungeon modifiers |
+| baza, skrzynia (w bazie), torba, sakwa, wspólna skrzynia | base, stash, bag, pouch, shared stash |
+| kowal, kupiec, targ (Giełda / Oferty / Moje), kamień run | blacksmith, merchant, market (Exchange / Listings / Mine), rune stone |
+| cel na mapie, kapliczka, skrzynia (w lochu), Krąg Żertwy, Kryształ Watry, Napad Hordy, Obóz Hordy | map objective, shrine, chest, Sacrificial Circle, Watra Crystal, Horde Raid, Horde Camp |
+| przyzwać bossa, przyzwaniec | summon the boss, minion |
+| elita, cechy elit: Dowódczy / Szybki / Tarczowy / Wybuchowy | elite, traits: Commanding / Fast / Shielded / Explosive |
+| tryb deweloperski, SSF | developer mode, SSF |
+
+### Lochy, potwory i bossowie (Mobile)
+
+| Polski | Angielski |
+|---|---|
+| Leże goblinów | Goblin Lair |
+| Zatopione podziemia | Sunken Halls (nie „Sunken Depths” - kolizja z Głębinami) |
+| Katakumby / Górskie równiny / Podniebne wyspy / Wulkaniczne równiny | Catacombs / Mountain Plains / Sky Islands / Volcanic Plains |
+| Lodowe jaskinie / Prastary Bór / Świątynia Słońca / Kopalnia karłów / Wieża Kościeja | Ice Caves / Ancient Wildwood / Sun Temple / Dwarven Mine / Kościej's Tower |
+| bór, puszcza | wildwood |
+| Wodnik, Nekromanta, Gromoskrzydły, Gryf, Żywiołak ognia | Wodnik, Necromancer, Thunderwing, Griffin, Fire Elemental |
+| Dziad Mróz, Leszy, Swarożyc, Król Karłów, Kościej, Żmij Gorynycz | Grandfather Frost, Leszy, Swarożyc, Dwarf King, Kościej, Zmey Gorynych |
+| topielec, topielica, szkielet, ptakoczłek, latawiec, wiła, salamandra, ognik | drowner, drowned maiden, skeleton, birdman, latawiec, vila, salamander, wisp |
+| Zmarzlak, Śnieżnica, lodowy olbrzym, Błędnik, Borowiec, drzewiec, Południca, Żar-ptak, kumir | Frostling, Snow Maiden, ice giant, Błędnik, Borowiec, treant, Południca, Firebird, idol |
+| kretołak, karzeł-procarz, golem (skalny, runiczny, żużlowy), latająca księga, uczeń czarnoksiężnika | molefolk, dwarf slinger, golem (stone, rune, slag), flying book, sorcerer's apprentice |
+| Skarbnik, Licho, Mara | Skarbnik, Licho, Mara |
+
+### Żywioły i bronie
+
+| Polski | Angielski |
+|---|---|
+| Fizyczne, Ogień, Woda, Grom, Powietrze, Arkana, Nawia, Ziemia, Lód, Natura, Prawia | Physical, Fire, Water, Lightning, Air, Arcana, Nawia, Earth, Cold, Nature, Prawia |
+| podpalenie, przemoczenie, porażenie, zamrożenie, trucizna, ogłuszenie, oślepienie | ignite, soak, shock, freeze, poison, stun, blind |
+| Miecz, Łuk, Księga Arkanów (Księga) | Sword, Bow, Book of Arcana (Book) |
+| Glewia ognia, Hydrosfera (Hydro), Elektryczna katana, Mroczna kosa | Fire Glaive, Hydrosphere (Hydro), Electric Katana, Dark Scythe |
+| Młot, Lodowy rapier, Kostur Leszego, Słoneczna włócznia | Hammer, Ice Rapier, Leszy's Staff, Sun Spear |
+| Widmowe ostrza, Rozłupanie Ziemi, Taniec ostrza, Krąg stali, Błysk Peruna, Sąd Peruna | Spectral Blades, Earthsplitter, Blade Dance, Ring of Steel, Perun's Flash, Perun's Judgment |
+| Taniec Marzanny, Postać Mary, Zenit, Wschód Słońca, Kołowrót Słońca | Marzanna's Dance, Mara Form, Zenith, Sunrise, Sun Wheel |
+| Wir (hydrosfera), Młynek (miecz) | Vortex, Whirlwind |
+
+### Statystyki (Mobile)
+
+| Polski | Angielski |
+|---|---|
+| zdrowie, mana, zdrowie / mana na sekundę, odnowa many, regeneracja | health, mana, health / mana per second, mana regen, regeneration |
+| obrażenia (wręcz, pocisków, obszarowe, od żywiołów, przywołańców, ciosu, krytyczne) | damage (melee, projectile, area, elemental, minion, hit, critical) |
+| szansa na krytyk / trafienie krytyczne | crit chance / critical strike chance |
+| szybkość ataku, szybkość rzucania czarów, szybkość pocisków, szybkość ruchu | attack speed, cast speed, projectile speed, movement speed |
+| odnowienie (umiejętności), czas działania, obszar umiejętności, poziom umiejętności | (skill) cooldown, skill duration, skill area, skill level |
+| ochrona, obrona (grupa), unik, odporność na żywioły, przebicie odporności | protection, defense, dodge, elemental resistance, resistance penetration |
+| zdrowie / mana za zabicie, szybkość po zabiciu | health / mana on kill, speed after kill |
+| ilość łupu, rzadkość łupu, zasięg zbierania, ruda z rozbijania, doświadczenie | loot quantity, loot rarity, pickup range, ore from shattering, experience (XP) |
+| przeciw elitom i bossom, przeciw osłabionym, przeciw zdrowym | vs. elites and bosses, vs. weakened, vs. healthy |
