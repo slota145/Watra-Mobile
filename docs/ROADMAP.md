@@ -48,7 +48,10 @@ Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustal
   pierwszym razem (wyprawa 3,5-4,5 min). Miecz bije bossów ok. 2x dłużej niż łuk i księga (L5: 94 s / 62 s / 70 s,
   Wodnik L6: 166 s / 58 s / 68 s) i ma najmniej zapasu zdrowia. Poziom postaci rośnie wolniej niż loch (loch 15 -
   postać 12-14). Bot nie zna specjalnych ataków bossów od Katakumb w górę, więc ściany od 12. poziomu są zawyżone.
-  Decyzje autora - do ustalenia.
+  **Decyzje autora (15.12.2026):** miecz +25% zwykłym cięciem w bossów i elity, Wodnik mniej zdrowia (800 -> 680)
+  - zrobione (`docs/historia.md`); gołej postaci nie zmieniamy. Autor przechodzi 1. poziom w 2-3 min (bot ~4 min),
+  więc bot gra ostrożniej niż gracz. Do zrobienia dalej: nauczyć bota ataków bossów od Katakumb w górę i zmierzyć
+  późniejsze lochy (np. z `postac=` i gotowym ekwipunkiem).
 - [x] **Ucięte dźwięki** - zrobione 15.12.2026 (`docs/historia.md`); do sprawdzenia na telefonie przez autora.
 - [x] **Wersja w przeglądarce** - zrobione 15.12.2026 (`docs/historia.md`, instrukcja `docs/ITCH.md`).
 - [x] ~~**Opinie i pomysły z gry**~~ - rezygnacja (decyzja autora 15.12.2026): gracze piszą w komentarzach na

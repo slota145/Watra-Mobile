@@ -17,6 +17,10 @@ Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie 
   zniknął (`ProtoBow._seek_target` dostawał zwolniony węzeł); błąd przy sprzątaniu efektów broni po wyjściu z lochu
   (`ProtoWeapon._free_fx`, `is Object` na zwolnionym węźle); „postać od nowa” w trybie deweloperskim dawała postaci
   z łukiem albo księgą cios miecza (`Game.reset_hero`).
+- **Decyzje autora po pomiarze:** zwykłe cięcie miecza +25% w bossów i elity (`ProtoWeapon.STRIKE_TOUGH`, opis
+  ciosu w `Skills`), Wodnik 680 zdrowia bazowego zamiast 800 (`ProtoWodnik.WODNIK_HP`). Pomiar po zmianie (miecz,
+  łup, 3 przejścia): wszystkie dochodzą do 10. poziomu (było 7. i 10.), Wódz na 5. - 85 s (było 94 s), Wodnik na 6. -
+  117 s (było 166 s), bez powtórek na poziomach 1-5. Goła postać dalej utyka na 6. poziomie.
 
 ## 15.12.2026 - Wydanie na itch.io: ładne menu główne
 
