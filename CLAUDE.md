@@ -49,7 +49,7 @@ bez żargonu, i podawaj gotowe komendy do skopiowania. W odpowiedziach używaj f
   `lang.gd` (tłumaczenia), `scripts/ui/` (interfejs, `safe_area.gd`; `touch_ui.gd` - czy dotyk trafia w przycisk, a nie w rzecz w świecie pod nim).
 - `scripts/proto/`: prototyp walki (`arena.gd` - polana i interfejs, `proto_hero.gd` - postać, `proto_weapon.gd` -
   lewitujący miecz, `proto_target.gd` - wspólna baza celów miecza, `proto_dummy.gd` - kukła, `proto_goblin.gd` - goblin Hordy, `proto_goblin_archer.gd` - goblin łucznik (od 2. poziomu, strzały `proto_arrow.gd`), `proto_goblin_brute.gd` - goblin osiłek (od 3. poziomu, cios w ziemię z kołem), `proto_elite.gd` - elita goblina (cechy, poświata, napis; dane w `scripts/elites.gd`),
-  `proto_horde.gd` - strumień potworów, `proto_watra.gd` - Watra = wejście do lochu i licznik żaru, `proto_ember.gd` - iskra żaru z potworów,
+  `proto_horde.gd` - strumień potworów, `proto_watra.gd` - Watra = wejście do lochu i licznik żaru, `proto_hub.gd` - gród Ostoi w bazie (grafiki i przeszkody z `assets/hub/`, sklejane `tools/hub_art.py` z wioski Watry; zrzuty `tools/hub_shots.gd`), `proto_ember.gd` - iskra żaru z potworów,
   `proto_chief.gd` - boss Wódz Goblinów (ataki z ostrzeżeniem `proto_telegraph.gd`, tasak `proto_cleaver.gd`),
   boss szczytowy Żmij Gorynycz `proto_zmij.gd` (dane, klucz `Game.zmij_keys` i skrzynia - `scripts/pinnacles.gd`; Pogorzelisko - `arena.gd` z `Game.pinnacle_key`, grafiki `tools/zmij_art.py`),
   `proto_chest.gd` - skrzynia po bossie (też skrzynia-cel); cele na mapie lochu `scripts/dungeon_goals.gd` (progi paska żaru, pula wg poziomu, dary kapliczek),

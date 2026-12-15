@@ -52,17 +52,19 @@ const PINNACLE_HERO := Vector2(0, 140)
 const PINNACLE_BOSS := Vector2(0, -30)
 ## Pogorzelisko: kamera patrzy tyle pikseli nad postać - wielki smok mieści się nad nią pod paskami u góry.
 const PINNACLE_CAMERA := 110.0
-const DUMMIES := [Vector2(-110, 250), Vector2(100, 180), Vector2(0, 290)]  # lewa niżej - miejsce na Czarną Watrę
-const WATRA_POS := Vector2(0, -115)
+## Miejsca w grodzie (ProtoHub) - zgodne z układem w tools/hub_art.py (WATRA, SMITH, ...); kukły na placu ćwiczeń
+## przy bramie.
+const DUMMIES := [Vector2(-215, 335), Vector2(-120, 320), Vector2(-165, 395)]
+const WATRA_POS := Vector2(0, -60)
 ## Czarna Watra - wejście do Głębin (Głębiny, 26.11.2026): po lewej, między Kowalem a kukłą.
-const DEEP_WATRA_POS := Vector2(-62, 112)
-const STASH_POS := Vector2(-125, -135)
-const RUNE_POS := Vector2(125, -135)
+const DEEP_WATRA_POS := Vector2(245, -235)
+const STASH_POS := Vector2(-170, 185)
+const RUNE_POS := Vector2(0, -205)
 ## Kowal (z kowadłem po prawej) i kupiec (ze straganem po lewej) po bokach, niżej niż Watra.
-const SMITH_POS := Vector2(-120, 40)
-const SHOP_POS := Vector2(130, 40)
+const SMITH_POS := Vector2(-190, -20)
+const SHOP_POS := Vector2(190, -30)
 ## Targ (rynek - Market) między kupcem a kukłami; stragan po lewej od handlarza.
-const MARKET_POS := Vector2(50, 105)
+const MARKET_POS := Vector2(215, 205)
 const MARKET_STALL_OFFSET := Vector2(-30, -2)
 const ANVIL_OFFSET := Vector2(24, 4)
 const STALL_OFFSET := Vector2(-32, -2)
@@ -394,6 +396,9 @@ func _ready() -> void:
 		hero.died.connect(_on_hero_died)
 		hero.death_avoided.connect(func(n: int) -> void: deaths_label.text = tr("Zgony: %d") % n)
 	else:
+		var walls := ProtoHub.build(self, world, hero, GROUND_Z)  # gród Ostoi: ziemia, palisada, budynki
+		if walls.has_area():
+			hero.bounds = walls
 		for p in DUMMIES:
 			var dummy := ProtoDummy.new()
 			dummy.position = p
@@ -526,6 +531,8 @@ func _make_ground() -> void:
 	edge.size = area.size + Vector2(EDGE_PAD, EDGE_PAD) * 2.0
 	edge.z_index = GROUND_Z
 	add_child(edge)
+	if not horde and not ProtoHub.layout().is_empty():
+		return  # baza: ziemię grodu kładzie ProtoHub
 	var grass := Sprite2D.new()
 	grass.texture = load(Dungeons.get_data(climate).ground) if horde else preload("res://assets/watra/grass.png")
 	grass.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
