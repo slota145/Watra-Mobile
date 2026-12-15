@@ -2,6 +2,22 @@
 
 Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie czytaj w całości.
 
+## 15.12.2026 - bot do pomiaru balansu i trzy błędy, które znalazł
+
+- **Prośba autora:** przed wydaniem na itch.io prześledzić balans - początek nie za trudny, a później postać bez
+  przedmiotów i kamieni nie może przechodzić lochów.
+- `tools/balance_sim.gd`: bot gra nową postacią od 1. poziomu lochu jak gracz (Horda, pasek żaru, boss, skrzynia;
+  po śmierci jeszcze raz, doświadczenie zostaje) i kończy na „ścianie” (poziom nie do przejścia w `proby` prób).
+  Profile: `naga` (tylko poziom i mistrzostwo), `zar` (+ ulepszenia umiejętności za żar), `lup` (+ lepsze przedmioty
+  z łupu, talizmany, aury). Bot co 0,2 s ocenia 16 kierunków: unika ciosów, czerwonych pól, strzał i celów na mapie,
+  krąży z tłumem za plecami, bossa trzyma pod bronią, używa umiejętności. Uruchamiać z `--headless --fixed-fps 30`
+  (ok. 12x szybciej niż gra). Tabela z wyników: `python tools/balance_table.py pliki.log`.
+- Wyniki pierwszego pomiaru - w `docs/ROADMAP.md` („Przegląd balansu”).
+- Błędy znalezione przez bota: Poszukująca strzała łuku przestawała szukać celu, gdy ostatnio trafiony wróg już
+  zniknął (`ProtoBow._seek_target` dostawał zwolniony węzeł); błąd przy sprzątaniu efektów broni po wyjściu z lochu
+  (`ProtoWeapon._free_fx`, `is Object` na zwolnionym węźle); „postać od nowa” w trybie deweloperskim dawała postaci
+  z łukiem albo księgą cios miecza (`Game.reset_hero`).
+
 ## 15.12.2026 - Wydanie na itch.io: ładne menu główne
 
 - **Tło:** autor wygenerował w Gemini pionowe tło w stylu tła menu Watry (prompt z sesji: gród z palisadą i dwiema

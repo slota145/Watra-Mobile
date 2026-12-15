@@ -353,7 +353,8 @@ func _process_arrows(delta: float) -> void:
 			s.life -= delta
 			s.since += delta
 			if not alive_tgt:
-				s.target = _seek_target(fx.global_position, s.last)
+				# ostatnio trafiony mógł już zniknąć (zwolniony węzeł jako argument zatrzymywał szukanie celu)
+				s.target = _seek_target(fx.global_position, s.last if is_instance_valid(s.last) else null)
 				tgt = s.target
 				alive_tgt = tgt != null
 			if s.coast > 0.0:  # po przebiciu: leci prosto dalej i hamuje

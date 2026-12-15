@@ -719,8 +719,8 @@ func reset_hero() -> void:
 	weapons_bought = []
 	weapon_slots = {}
 	spare_weapon = ""
-	skills_owned = [Skills.STRIKE]
-	skill_slots = _default_slots()
+	skills_owned = [Skills.basic_of(start_weapon)]  # postać zaczynająca łukiem albo księgą ma ich zwykły atak
+	skill_slots = _default_slots(start_weapon)
 	skill_levels = {}
 	gems = {}
 	shards = 0

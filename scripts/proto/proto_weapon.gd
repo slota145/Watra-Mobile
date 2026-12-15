@@ -865,7 +865,7 @@ func _exit_tree() -> void:
 
 ## Usuwa węzły efektów z `v` (węzeł, lista albo słownik - wpis efektu); pomija cele i postać.
 static func _free_fx(v: Variant) -> void:
-	if v is Object:
+	if typeof(v) == TYPE_OBJECT:  # `is Object` na zwolnionym już węźle (np. cel strzały) zgłaszało błąd
 		if is_instance_valid(v) and v is Node and not (v is ProtoTarget or v is ProtoHero):
 			(v as Node).queue_free()
 	elif v is Array:
