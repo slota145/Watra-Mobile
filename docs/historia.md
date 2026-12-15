@@ -2,6 +2,23 @@
 
 Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie czytaj w całości.
 
+## 15.12.2026 - Wydanie na itch.io: wersja w przeglądarce
+
+- **Eksport „Web - itch.io”** (`export_presets.cfg`, preset 1): wariant bez wielu wątków (`variant/thread_support`
+  false - działa na itch.io bez SharedArrayBuffer), `canvas_resize_policy` 2 (dopasowanie do okna). Wykluczone mapy
+  normalnych SpriteKiln (`assets/spritekiln/*_normal.png`, `*_canvas.tres`, `*_lit.tres` - gra nie ma świateł 2D,
+  używa tylko scen `.tscn` z kolorem i poświatą): paczka 49 MB -> 21 MB (`index.pck` 55 -> 23,5 MB, `index.wasm`
+  39,5 MB). Sprawdzone: wszystkie 47 scen postaci wczytują się z paczki.
+- `tools/build_web.sh` -> `build/WatraMobile-web.zip` (szablon `web_nothreads_release.zip` pobiera, gdy go nie ma).
+- **Skalowanie w przeglądarce płynne** (`window/stretch/scale_mode.web="fractional"`): przy skalowaniu całkowitym
+  okno itch.io 540x960 dawało obraz 1x z grubymi czarnymi ramkami. Telefon (apk) bez zmian.
+- `Updater.enabled` wyłączony w przeglądarce (`OS.has_feature("web")`) - bez przycisku „Aktualizuj”. Zmiana tylko
+  dla przeglądarki, więc `APK_LEVEL` bez podbicia (stary apk działa z nową paczką jak dotąd).
+- Zapis przy `NOTIFICATION_APPLICATION_FOCUS_OUT` (`Game._notification`) - przeglądarka nie zgłasza zamknięcia karty.
+- Sprawdzone w Chromium (Playwright): wybór języka, menu po angielsku, nowa postać, baza, chodzenie gałką,
+  po odświeżeniu strony zostają postać i język (IndexedDB), 60 klatek w menu.
+- Instrukcja wgrania i opis strony (pl/en): `docs/ITCH.md`.
+
 ## 15.12.2026 - Wydanie na itch.io: ucięte dźwięki
 
 - **Pliki ucięte w pół dźwięku** (nowe narzędzie `python tools/sound_check.py` - ostatnie 20 ms głośniejsze niż 25%

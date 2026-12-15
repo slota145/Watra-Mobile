@@ -664,9 +664,11 @@ func save_if_dirty() -> void:
 		save_game()
 
 
-## Telefon przełącza aplikację albo gra się zamyka - zapisz doświadczenie zebrane w lochu.
+## Telefon przełącza aplikację albo gra się zamyka - zapisz doświadczenie zebrane w lochu. W przeglądarce (itch.io)
+## zamknięcia karty gra nie zauważy, więc zapis też przy przejściu do innej karty albo okna (FOCUS_OUT).
 func _notification(what: int) -> void:
-	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_GO_BACK_REQUEST]:
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_GO_BACK_REQUEST,
+			NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		save_if_dirty()
 
 

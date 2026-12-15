@@ -135,6 +135,8 @@ Wersja na telefon (Android): `tools/build_android.sh` -> `build/WatraMobile.apk`
 szablony Godota i Android SDK, około minuty); plik wysyła autorowi `tools/publish_apk.sh` przez gałąź `apk` (osobna, jeden commit z plikiem i README, nadpisywana; autor pobiera
 na telefonie z https://github.com/slota145/Watra-Mobile/raw/apk/WatraMobile.apk - kafelek SendUserFile nie zapisał
 się autorowi w „Pobranych”). Opis: `docs/ANDROID.md`.
+Wersja w przeglądarce na itch.io: `tools/build_web.sh` -> `build/WatraMobile-web.zip` (eksport „Web - itch.io”,
+bez map normalnych, płynne skalowanie tylko w przeglądarce, bez `Updater`). Wgranie i opis strony: `docs/ITCH.md`.
 
 U autora na Windowsie wszystkie testy uruchamia `tests/run_tests.ps1`. Nowy test dopisz też do listy `$tests` w tym pliku.
 Testy zapisują do `user://test_savegame.json`, nigdy do zapisu gracza.

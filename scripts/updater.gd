@@ -7,7 +7,8 @@ extends Node
 ##   user://update/game.pck zastępuje pliki gry z apk - o ile jest nowsza od apk i pasuje do jego poziomu.
 ## - Menu sprawdza version.json (check) i na życzenie gracza pobiera paczkę (download); nowa wersja działa
 ##   po ponownym uruchomieniu gry.
-## Działa tylko w wyeksportowanej grze (w edytorze i testach - z argumentem --with-updates).
+## Działa tylko w wyeksportowanej grze (w edytorze i testach - z argumentem --with-updates), ale nie w przeglądarce
+## (wersja na itch.io - tam nowa wersja to po prostu nowa paczka na stronie, a pobieranie i ładowanie .pck nie działa).
 ## Paczka przenosi skrypty (także nowe klasy class_name i autoload Game), sceny, grafiki i dźwięki - sprawdzone
 ## na wyeksportowanej grze. NIE przenosi zmian project.godot (ustawienia, lista autoloadów), export_presets.cfg
 ## (uprawnienia, ikona), tego pliku i wersji Godota - wtedy podbij APK_LEVEL, a gra poprosi o pobranie całości.
@@ -39,7 +40,7 @@ var _step := ""
 
 
 func _init() -> void:
-	enabled = OS.has_feature("template") or "--with-updates" in OS.get_cmdline_user_args()
+	enabled = (OS.has_feature("template") and not OS.has_feature("web")) or "--with-updates" in OS.get_cmdline_user_args()
 	base_build = int(_read_json(BUILD_INFO).get("build", 0))
 	build = base_build
 	if enabled:

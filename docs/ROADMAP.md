@@ -38,8 +38,7 @@ Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustal
 - [x] **Twórcy (credits)** i **tryb deweloperski w opcjach** - zrobione 15.12.2026 (`docs/historia.md`).
 - [ ] **Ładne menu główne:** nowy wygląd ekranu startowego (szczegóły do ustalenia z autorem).
 - [x] **Ucięte dźwięki** - zrobione 15.12.2026 (`docs/historia.md`); do sprawdzenia na telefonie przez autora.
-- [ ] **Wersja w przeglądarce:** eksport Web (bez wielu wątków, żeby działał na itch.io bez ustawień), sprawdzenie
-  ładowania i płynności na telefonie; przycisk „Aktualizuj” (`Updater`) wyłączony w tej wersji. Apk obok do pobrania.
+- [x] **Wersja w przeglądarce** - zrobione 15.12.2026 (`docs/historia.md`, instrukcja `docs/ITCH.md`).
 - [ ] **Opinie i pomysły z gry:** okno „Wyślij opinię” w menu i pauzie. Gra nie może mieć klucza do GitHuba w sobie
   (każdy by go wyciągnął), więc wysyła tekst do małego darmowego pośrednika (np. Cloudflare Worker) z ochroną przed
   spamem, a on zakłada zgłoszenie (issue) w repozytorium z etykietą `opinia`. Repozytorium jest publiczne, więc
