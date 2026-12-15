@@ -281,6 +281,7 @@ func _test_unique(game: Node) -> void:
 	weapon.whirl_held = false
 	# Rzut: odbicia między goblinami
 	var goblins: Array = []
+	hero.position = Vector2(0, 140)  # otwarty plac grodu (kukły stoją pod palisadą)
 	for i in 3:
 		var g := ProtoGoblin.new()
 		g.hero = hero
@@ -314,7 +315,7 @@ func _test_unique(game: Node) -> void:
 	var far_hp := g1.hp
 	weapon._slam_hit(g0.position - Vector2(30, 0))  # g1 55 px od uderzenia (poza falą), 25 px od g0
 	await _wait(0.3)
-	_check(g1.hp < far_hp, "fala z trafionego rani goblina poza zasięgiem uderzenia")
+	_check(g1.hp < far_hp, "fala z trafionego rani goblina poza zasięgiem uderzenia (%d -> %d, g0 %d)" % [far_hp, g1.hp, g0.hp])
 	for g in goblins:
 		g.queue_free()
 	arena.queue_free()
