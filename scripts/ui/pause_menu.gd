@@ -22,7 +22,10 @@ signal dev_embers(amount: int)
 var left_toggle: CheckButton
 var gesture_toggle: CheckButton
 var auto_toggle: CheckButton
-## Przycisk i okno trybu deweloperskiego.
+## Przełącznik trybu deweloperskiego (Game.dev_mode) i dopisek pod nim.
+var dev_toggle: CheckButton
+var dev_note: Label
+## Przycisk i okno trybu deweloperskiego (przycisk widoczny tylko przy włączonym trybie).
 var dev_button: Button
 var dev: DevWindow
 ## Przycisk i okno filtra łupu.
@@ -97,7 +100,19 @@ func _ready() -> void:
 	filter_button.pressed.connect(func() -> void: filter_window.open())
 	filter_window = LootFilterWindow.new()
 	filter_window.visible = false
-	dev_button = _button(column, tr("Tryb deweloperski"))
+	dev_toggle = _toggle(column, tr("Tryb deweloperski"), _game.dev_mode)
+	dev_toggle.add_theme_color_override("font_color", Color(1, 0.7, 0.5))
+	dev_toggle.toggled.connect(func(on: bool) -> void:
+		_game.set_dev_mode(on)
+		_sync_dev())
+	dev_note = Label.new()
+	dev_note.text = tr("Do testowania: nieśmiertelność, dowolny poziom lochu, przedmioty i statystyki. Postać dostanie znaczek „Tryb deweloperski”.")
+	dev_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dev_note.custom_minimum_size = Vector2(260, 0)
+	dev_note.add_theme_font_size_override("font_size", 11)
+	dev_note.add_theme_color_override("font_color", Color(1, 0.7, 0.5, 0.8))
+	column.add_child(dev_note)
+	dev_button = _button(column, tr("Okno deweloperskie"))
 	dev_button.add_theme_color_override("font_color", Color(1, 0.7, 0.5))
 	dev_button.pressed.connect(func() -> void: dev.open())
 	dev = DevWindow.new()
@@ -120,6 +135,14 @@ func _ready() -> void:
 	quit_button.pressed.connect(func() -> void: _leave(quit_button, _game.MENU_SCENE))
 	add_child(dev)  # nad oknem pauzy
 	add_child(filter_window)
+	_sync_dev()
+
+
+## Przycisk okna deweloperskiego tylko przy włączonym trybie; dopisek - przy wyłączonym (co tryb daje).
+func _sync_dev() -> void:
+	dev_button.visible = _game.dev_mode
+	dev_note.visible = not _game.dev_mode
+	_fit.call_deferred()
 
 
 ## Pokazuje okno i zatrzymuje grę. `at_stake` - żar, który zgaśnie przy ucieczce z lochu.
@@ -129,6 +152,8 @@ func open(at_stake := 0) -> void:
 	left_toggle.set_pressed_no_signal(_game.left_handed)
 	gesture_toggle.set_pressed_no_signal(_game.gesture)
 	auto_toggle.set_pressed_no_signal(_game.auto_attack)
+	dev_toggle.set_pressed_no_signal(_game.dev_mode)
+	_sync_dev()
 	_disarm_leave()
 	visible = true
 	_fit.call_deferred()

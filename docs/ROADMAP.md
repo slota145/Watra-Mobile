@@ -30,6 +30,22 @@ tempo poziomów, trudność (siła +20%/poziom, obrażenia x1,5, gęściej, boss
    sterowanie dotykiem).
 5. **Interfejs dotykowy:** wspólny styl przycisków (duże pola do stukania, min. 44 px gry), wibracje przy trafieniu.
 
+## Wydanie na itch.io (plan autora z 15.12.2026)
+
+Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustalenia; każdy punkt to osobna sesja.
+
+- [x] **Wybór języka na starcie** i **pełne tłumaczenie** - zrobione 15.12.2026 (`docs/historia.md`).
+- [x] **Twórcy (credits)** i **tryb deweloperski w opcjach** - zrobione 15.12.2026 (`docs/historia.md`).
+- [x] **Ładne menu główne** - zrobione 15.12.2026 (`docs/historia.md`).
+- [ ] **Ładny hub (baza):** przed udostępnieniem (prośba autora 15.12.2026) - szczegóły do ustalenia z autorem.
+  Watra ma 196 grafik wioski (`assets/village/`: chaty, kuźnia, kaplica, palisada z wieżami, stragany, drobiazgi).
+- [x] **Ucięte dźwięki** - zrobione 15.12.2026 (`docs/historia.md`); do sprawdzenia na telefonie przez autora.
+- [x] **Wersja w przeglądarce** - zrobione 15.12.2026 (`docs/historia.md`, instrukcja `docs/ITCH.md`).
+- [x] ~~**Opinie i pomysły z gry**~~ - rezygnacja (decyzja autora 15.12.2026): gracze piszą w komentarzach na
+  stronie itch.io (opis strony w `docs/ITCH.md` o to prosi).
+- [ ] **Strona na itch.io:** zrzuty ekranu, okładka 630x500, opis pl/en, pytania do graczy, plik .zip do wgrania,
+  instrukcja dla autora krok po kroku.
+
 ## Pomysły autora (do zrobienia)
 
 - [ ] **Broń zapasowa i doganianie mistrzostwa (zrobione 26.11.2026, `docs/historia.md`; do oceny na telefonie: czy

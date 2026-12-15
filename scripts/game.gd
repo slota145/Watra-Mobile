@@ -178,6 +178,11 @@ var _dirty := false
 var left_handed := false
 ## Gest ręką postaci przy ataku (prototyp - porównanie wersji z gestem i bez).
 var gesture := true
+## Tryb deweloperski włączony w ustawieniach (pauza; domyślnie wyłączony - decyzja autora 15.12.2026). Bez niego
+## pauza nie pokazuje okna deweloperskiego, a ułatwienia postaci (nieśmiertelność, poziomy, statystyki) nie działają.
+var dev_mode := false
+## Język gry (kod z Lang.LANGUAGES); "" - jeszcze niewybrany: menu pokazuje wtedy wybór języka (LanguagePicker).
+var language := ""
 ## Auto atak: umiejętność spod dużego przycisku (zwykle zwykły cios) rusza sama, gdy potwór jest w zasięgu.
 var auto_attack := false
 ## Dawny przełącznik „rozbijaj zwykłe od razu” (do 21.11.2026) - czytany tylko raz, żeby ustawić filtr łupu postaci
@@ -200,9 +205,8 @@ const DEV_MAX_LEVEL := 100
 
 
 func _ready() -> void:
-	# jak w Watrze: gra startuje po polsku, niezależnie od języka telefonu (wybór języka dojdzie w ustawieniach)
-	Lang.set_language(Lang.DEFAULT)
-	load_settings()
+	load_settings()  # z językiem wybranym przy pierwszym uruchomieniu (do wyboru - po polsku)
+	Lang.set_language(language if language != "" else Lang.DEFAULT)
 	_migrate_legacy()
 	if last_character != "" and FileAccess.file_exists(chars_dir + last_character + ".json"):
 		select_character(last_character)
@@ -211,6 +215,16 @@ func _ready() -> void:
 ## Numer wersji gry z project.godot (pokazywany w rogu menu).
 func version() -> String:
 	return str(ProjectSettings.get_setting("application/config/version", "0.0.0"))
+
+
+## Zmienia język gry i zapamiętuje go w ustawieniach (napisy już pokazane zmienią się po odświeżeniu ekranu).
+func set_language(code: String) -> void:
+	language = code if Lang.LANGUAGES.has(code) else Lang.DEFAULT
+	Lang.set_language(language)
+	var cfg := ConfigFile.new()
+	cfg.load(settings_path)
+	cfg.set_value("general", "language", language)
+	cfg.save(settings_path)
 
 
 ## Przejście do innej sceny (np. z menu do gry).
@@ -227,6 +241,8 @@ func load_settings() -> void:
 	left_handed = cfg.get_value("controls", "left_handed", false)
 	gesture = cfg.get_value("controls", "gesture", true)
 	auto_attack = cfg.get_value("controls", "auto_attack", false)
+	language = str(cfg.get_value("general", "language", ""))
+	dev_mode = bool(cfg.get_value("general", "dev_mode", false))
 	last_character = str(cfg.get_value("characters", "last", ""))
 	auto_sell_common = cfg.get_value("items", "auto_sell_common", false)
 
@@ -236,6 +252,8 @@ func save_settings() -> void:
 	cfg.set_value("controls", "left_handed", left_handed)
 	cfg.set_value("controls", "gesture", gesture)
 	cfg.set_value("controls", "auto_attack", auto_attack)
+	cfg.set_value("general", "language", language)
+	cfg.set_value("general", "dev_mode", dev_mode)
 	cfg.set_value("characters", "last", last_character)
 	cfg.save(settings_path)
 	save_game()  # tryb deweloperski leży w zapisie postaci
@@ -249,9 +267,18 @@ func _read_filter(raw) -> void:
 		loot_filter.on = true
 
 
-## Tryb deweloperski postaci z zapisu (słownik `dev`).
+## Włącza albo wyłącza tryb deweloperski (zapis w ustawieniach). Wyłączenie gasi ułatwienia obecnej postaci
+## (nieśmiertelność, wszystkie poziomy, licznik klatek, statystyki z suwaków); rzeczy dane skrótami zostają.
+func set_dev_mode(on: bool) -> void:
+	dev_mode = on
+	if not on:
+		_read_dev({})
+	save_settings()
+
+
+## Tryb deweloperski postaci z zapisu (słownik `dev`); bez włączonego trybu (`dev_mode`) ułatwienia są wyłączone.
 func _read_dev(raw) -> void:
-	var d: Dictionary = raw if raw is Dictionary else {}
+	var d: Dictionary = raw if raw is Dictionary and dev_mode else {}
 	dev_immortal = bool(d.get("immortal", false))
 	dev_all_levels = bool(d.get("all_levels", false))
 	dev_fps = bool(d.get("fps", false))
@@ -637,9 +664,11 @@ func save_if_dirty() -> void:
 		save_game()
 
 
-## Telefon przełącza aplikację albo gra się zamyka - zapisz doświadczenie zebrane w lochu.
+## Telefon przełącza aplikację albo gra się zamyka - zapisz doświadczenie zebrane w lochu. W przeglądarce (itch.io)
+## zamknięcia karty gra nie zauważy, więc zapis też przy przejściu do innej karty albo okna (FOCUS_OUT).
 func _notification(what: int) -> void:
-	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_GO_BACK_REQUEST]:
+	if what in [NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST, NOTIFICATION_WM_GO_BACK_REQUEST,
+			NOTIFICATION_APPLICATION_FOCUS_OUT]:
 		save_if_dirty()
 
 

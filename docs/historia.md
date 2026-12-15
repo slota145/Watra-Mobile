@@ -2,6 +2,88 @@
 
 Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie czytaj w całości.
 
+## 15.12.2026 - Wydanie na itch.io: ładne menu główne
+
+- **Tło:** autor wygenerował w Gemini pionowe tło w stylu tła menu Watry (prompt z sesji: gród z palisadą i dwiema
+  wieżami na wzgórzu, ognisko na placu, mgła, góry o zmierzchu, ciemny las po bokach i na dole; tło Watry jako wzór).
+  Oryginał 1159x2576: `docs/referencje/menu_tlo_gemini.jpg`; w grze `assets/menu/background.png` 360x800 (zmniejszenie
+  BOX; ograniczenie palety do 64 kolorów psuło ciepłe światło ogniska). `TextureRect` z `STRETCH_KEEP_ASPECT_COVERED` -
+  na 16:9 przycięte u góry i dołu po 80 px, gród zostaje widoczny.
+- **Logo** z płomieniami z Watry (`assets/menu/logo.png`, 158x62 x2) zamiast napisu i ikony; hasło z obrysem.
+- **Przyciski** na dole nad lasem: „Graj” (220x56) i w jednym rzędzie „Język” i „Twórcy” (156x44) - nie zasłaniają
+  grodu na 16:9; ciemne półprzezroczyste ze złotą ramką (`main_menu._style`).
+- **Żywe ognisko** `scripts/ui/menu_fire.gd` (`MenuFire`): migocząca poświata (gradient, mieszanie addytywne, dwie fale
+  + losowość) i 14 iskier `CPUParticles2D` lecących w górę z lekkim wiatrem. Pozycja z `FIRE_UV` (0,5; 0,572 obrazka)
+  przeliczana jak w `TextureRect` cover (`main_menu._place_fire`, także przy zmianie rozmiaru).
+
+## 15.12.2026 - Wydanie na itch.io: wersja w przeglądarce
+
+- **Eksport „Web - itch.io”** (`export_presets.cfg`, preset 1): wariant bez wielu wątków (`variant/thread_support`
+  false - działa na itch.io bez SharedArrayBuffer), `canvas_resize_policy` 2 (dopasowanie do okna). Wykluczone mapy
+  normalnych SpriteKiln (`assets/spritekiln/*_normal.png`, `*_canvas.tres`, `*_lit.tres` - gra nie ma świateł 2D,
+  używa tylko scen `.tscn` z kolorem i poświatą): paczka 49 MB -> 21 MB (`index.pck` 55 -> 23,5 MB, `index.wasm`
+  39,5 MB). Sprawdzone: wszystkie 47 scen postaci wczytują się z paczki.
+- `tools/build_web.sh` -> `build/WatraMobile-web.zip` (szablon `web_nothreads_release.zip` pobiera, gdy go nie ma).
+- **Skalowanie w przeglądarce płynne** (`window/stretch/scale_mode.web="fractional"`): przy skalowaniu całkowitym
+  okno itch.io 540x960 dawało obraz 1x z grubymi czarnymi ramkami. Telefon (apk) bez zmian.
+- `Updater.enabled` wyłączony w przeglądarce (`OS.has_feature("web")`) - bez przycisku „Aktualizuj”. Zmiana tylko
+  dla przeglądarki, więc `APK_LEVEL` bez podbicia (stary apk działa z nową paczką jak dotąd).
+- Zapis przy `NOTIFICATION_APPLICATION_FOCUS_OUT` (`Game._notification`) - przeglądarka nie zgłasza zamknięcia karty.
+- Sprawdzone w Chromium (Playwright): wybór języka, menu po angielsku, nowa postać, baza, chodzenie gałką,
+  po odświeżeniu strony zostają postać i język (IndexedDB), 60 klatek w menu.
+- Instrukcja wgrania i opis strony (pl/en): `docs/ITCH.md`.
+
+## 15.12.2026 - Wydanie na itch.io: ucięte dźwięki
+
+- **Pliki ucięte w pół dźwięku** (nowe narzędzie `python tools/sound_check.py` - ostatnie 20 ms głośniejsze niż 25%
+  szczytu): `chief_roar.ogg` (ryk bossów, ucięty już w Watrze jako `horde_roar` - 34% na końcu; wyciszenie ostatnich
+  0,6 s), `shrine_pray.ogg` (100% - wyciszenie 0,08 s), piski goblinów (12% - `tools/goblin_squeak.py` wycisza
+  ostatnie 50 ms, pliki wygenerowane od nowa). Teraz żaden plik nie jest ucięty.
+- **Dźwięki urywane przez grę:** odtwarzacz był dzieckiem węzła, który znikał - podniesiony przedmiot znika po 1 s,
+  a dźwięki legendy trwają 2,2-2,6 s; ryk ginącego bossa (2 s przy wysokości 0,65 = 3 s) ginął z bossem. Nowe
+  `Fx.sound(from, stream, db, pitch)` - odtwarzacz w scenie, `PROCESS_MODE_ALWAYS` (okno zwycięstwa pauzuje grę zaraz
+  po ryku), sam się usuwa. Używają go `ProtoLoot._play`, `ProtoChief._sound` (wszyscy bossowie) i awans postaci
+  (`ProtoHero`). Test `tests/test_sounds.gd`.
+
+## 15.12.2026 - Wydanie na itch.io: tryb deweloperski w opcjach i okno „Twórcy”
+
+- **Tryb deweloperski domyślnie wyłączony** (decyzja autora): `Game.dev_mode` (`[general] dev_mode` w `settings.cfg`,
+  domyślnie false), `Game.set_dev_mode`. W pauzie przełącznik „Tryb deweloperski” z dopiskiem, co daje; przycisk
+  „Okno deweloperskie” (DevWindow) widać tylko przy włączonym trybie (`PauseMenu._sync_dev`). Wyłączenie gasi
+  ułatwienia obecnej postaci (nieśmiertelność, wszystkie poziomy, licznik klatek, statystyki z suwaków; rzeczy dane
+  skrótami zostają), a postać wczytana bez trybu nie ma ułatwień z zapisu (`Game._read_dev`). Uwaga: po aktualizacji
+  autor musi raz włączyć tryb w pauzie, a nieśmiertelność itp. ustawić od nowa. Testy: `test_dev.gd` (przełącznik),
+  `test_characters.gd` włącza tryb.
+- **Okno „Twórcy”** `scripts/ui/credits_window.gd` (`CreditsWindow`, na wzór okna z Watry, przycisk pod „Język” w menu):
+  autor (Krzysztof Słota), Claude (Anthropic), grafika (Watra, SpriteKiln, PixelLab, rysowane w kodzie), dźwięki CC0
+  (Kenney, qubodup, Ben Jaszczak i Brian Nelson, lentikula - źródła z Watry: `assets/sfx/LICENSE_Kenney.txt`,
+  `sfx_src/hits/ZRODLA.md`; kopia licencji Kenneya w `assets/watra/LICENSE_Kenney.txt`), silnik Godot (licencja MIT -
+  wymagana wzmianka), testerzy. „Licencje silnika” - pełne licencje Godota i składników (`Engine.get_license_text`,
+  `get_copyright_info`, `get_license_info`; `CreditsWindow.reflow` łączy wiersze łamane co 80 znaków w akapity).
+  Nazwy własne w `translations/pomijane.txt`. Test `tests/test_credits.gd`.
+
+## 15.12.2026 - Wydanie na itch.io: wybór języka i pełne tłumaczenie na angielski
+
+- **Wybór języka:** `Game.language` (`[general] language` w `settings.cfg`, "" - niewybrany), `Game.set_language`;
+  `Game._ready` ustawia zapisany język (do wyboru - polski). Przy pierwszym uruchomieniu menu pokazuje
+  `scripts/ui/language_picker.gd` (`LanguagePicker`: nagłówek i dopisek w obu językach - `translations/pomijane.txt`,
+  przyciski 240x56 z nazwami z `Lang.LANGUAGES`, język telefonu pierwszy - `LanguagePicker.order`). Przycisk
+  „Język: %s” pod „Graj” otwiera wybór ponownie; po zmianie menu wczytuje się od nowa. Zmiana tylko w menu
+  (w lochu napisy ustawione w kodzie nie przełączyłyby się). Test `tests/test_language.gd`.
+- **Tłumaczenie:** z 121 do wszystkich 1515 napisów po angielsku. Najpierw nazwy (697: lochy, potwory, bossowie,
+  bronie, umiejętności, kamienie, statystyki) i nowa sekcja „Watra Mobile” w `translations/slowniczek.md`
+  (m.in. żar - embers, ruda - ore, odpryski - fragments, kamień szlachetny - jewel, Głębiny - the Depths, Zatopione
+  podziemia - Sunken Halls, Żmij Gorynycz - Zmey Gorynych, Dziad Mróz - Grandfather Frost, rozbij - shatter;
+  Kościej, Leszy, Wodnik, Swarożyc, Skarbnik, Strzybóg zostają), potem 727 zdań. `texts.py --validate`: 0 błędów.
+- **Napisy dotąd nie do przetłumaczenia:** wiadomości targu zapisywane jako dane i składane w obecnym języku
+  (`Market.news_text`, stare zapisy z gotowym napisem nadal się wczytują), odmiana odprysków i run przez `Lang.n`
+  (`proto_loot.gd`, `gem_picker.gd`, `arena.gd`), boss w „Nowy loch” (`Unlocks`, `Dungeons.boss_of`), przecinek
+  w liczbach tylko po polsku (`Gems`). `tools/texts.py` zbiera też formy `Lang.n` bez polskich liter, wzory
+  z liczbą i słowem, klucz `"short"`, pomija kod shaderów.
+- Sprawdzone zrzutami po angielsku (baza, umiejętności, przedmioty, kamienie, filtr, targ, wynik, statystyki,
+  drzewko, drabinka, aury, kowal) - napisy mieszczą się w oknach. Zrzuty: plik `test_settings.cfg` z
+  `language="en"` (narzędzia `*_shots.gd` czytają ustawienia testowe).
+
 ## 27.11.2026 - Rozruch: łatwiejszy początek, mocniejszy łuk i księga
 
 - **Zgłoszenie autora:** początek za trudny - łukiem i księgą prawie nic nie da się zabić, mieczem niewiele;

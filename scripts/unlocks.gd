@@ -38,7 +38,7 @@ static func all() -> Array[Dictionary]:
 	for id: String in Dungeons.ORDER:
 		var from := Dungeons.first_level(id)
 		if from > 1:
-			_add(out, from, "dungeon", "Nowy loch: %s (boss: %s)", [Dungeons.name_of(id), Dungeons.get_data(id).boss])
+			_add(out, from, "dungeon", "Nowy loch: %s (boss: %s)", [Dungeons.name_of(id), Dungeons.boss_of(id)])
 	_add(out, DungeonMods.FROM_LEVEL, "dungeon", "Modyfikatory lochów: trudniej, ale lepsze nagrody (przy wyborze poziomu)")
 	_add(out, Dungeons.DEEP_FROM, "dungeon", "Głębiny: Czarna Watra w bazie - losowy loch i losowe modyfikatory przy każdym wejściu")
 	_add(out, Pinnacles.KEY_FROM, "loot", "Boss szczytowy: klucz do Gniazda Żmija ze skrzyni bossa (rzadko)", [],

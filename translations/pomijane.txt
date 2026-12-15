@@ -2,3 +2,18 @@ English
 Polski
 Watra
 Wersja
+Wybierz język\nChoose language
+Zmienisz go później w menu.\nYou can change it later in the menu.
+Basic Spell Impacts (lentikula.itch.io)
+Ben Jaszczak, Brian Nelson
+Claude (Anthropic)
+Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+Godot Engine (godotengine.org)
+Impact (opengameart.org)
+Kenney (kenney.nl)
+Krzysztof Słota
+Medieval sound effects - Weapon impacts (opengameart.org)
+PixelLab (pixellab.ai)
+RPG Audio, Impact Sounds, Interface Sounds, Music Jingles
+SpriteKiln
+Watra Mobile

@@ -90,7 +90,13 @@ static func normalize(raw) -> Dictionary:
 	var news = raw.get("news", [])
 	if news is Array:
 		for line in news.slice(0, NEWS_MAX):
-			state.news.append(str(line))
+			if line is Dictionary:  # wiadomość jako dane - napis składa news_text w obecnym języku
+				var l := _normalize_listing(line)
+				if not l.is_empty():
+					state.news.append({"who": str(line.get("who", "")), "loot": l.loot, "price": l.price,
+							"got": int(line.get("got", 0))})
+			else:
+				state.news.append(str(line))  # stary zapis: gotowy napis
 	return state
 
 
@@ -237,8 +243,7 @@ static func tick(state: Dictionary, level: int) -> int:
 		if randf() < sell_chance(l):
 			var got := maxi(1, floori(l.price * (1.0 - TAX)))
 			earned += got
-			_news(state, Lang.t("%s kupił(a): %s za %d Szl. (po opłacie %d)") % [NAMES.pick_random(),
-					ProtoLoot.name_of(l.loot), l.price, got])
+			_news(state, {"who": NAMES.pick_random(), "loot": l.loot, "price": l.price, "got": got})
 		else:
 			mine.append(l)
 	state.mine = mine
@@ -252,7 +257,15 @@ static func sell_chance(listing: Dictionary) -> float:
 	return minf(SELL_CHANCE * pow(deal_of(listing), 2.0), 0.95)
 
 
-static func _news(state: Dictionary, line: String) -> void:
+## Napis wiadomości z targu w obecnym języku (zapis trzyma dane, nie tekst; stary zapis - gotowy napis).
+static func news_text(entry) -> String:
+	if not entry is Dictionary:
+		return str(entry)
+	return Lang.t("%s kupił(a): %s za %d Szl. (po opłacie %d)") % [entry.who, ProtoLoot.name_of(entry.loot),
+			int(entry.price), int(entry.got)]
+
+
+static func _news(state: Dictionary, line: Dictionary) -> void:
 	state.news.push_front(line)
 	if state.news.size() > NEWS_MAX:
 		state.news.resize(NEWS_MAX)

@@ -264,7 +264,7 @@ func _take() -> void:
 	elif item.has("gem") and LootFilter.jewel_burns(_game.loot_filter, item.gem):
 		var dust := Gems.shard_value(item.gem)  # filtr łupu: słaby kamień szlachetny od razu na odpryski
 		_game.add_shards(dust)
-		_float_text(tr("+%d odprysków") % dust, Color(0.75, 0.8, 0.95))
+		_float_text(Lang.n(dust, "+%d odprysk", "+%d odpryski", "+%d odprysków") % dust, Color(0.75, 0.8, 0.95))
 	elif item.has("gem"):
 		_game.add_gem(item.gem)
 	elif item.has("rune"):
@@ -325,15 +325,10 @@ func _float_text(text: String, color: Color) -> void:
 	tween.tween_callback(label.queue_free)
 
 
-## Dźwięk przy przedmiocie (`pitch` < 0 - lekko losowa wysokość, inaczej ta).
+## Dźwięk przy przedmiocie (`pitch` < 0 - lekko losowa wysokość, inaczej ta). Gra w scenie (Fx.sound), nie
+## w przedmiocie - przedmiot znika sekundę po podniesieniu, a dźwięki legendy trwają ponad 2 s.
 func _play(stream: AudioStream, volume: float, pitch := -1.0) -> void:
-	var audio := AudioStreamPlayer.new()
-	audio.stream = stream
-	audio.volume_db = volume
-	audio.pitch_scale = randf_range(0.95, 1.1) if pitch < 0.0 else pitch
-	add_child(audio)
-	audio.play()
-	audio.finished.connect(audio.queue_free)
+	Fx.sound(self, stream, volume, randf_range(0.95, 1.1) if pitch < 0.0 else pitch)
 
 
 ## Słup światła nad przedmiotem (rysowany w kodzie): wysokość i szerokość według rzadkości, iskry unoszące się

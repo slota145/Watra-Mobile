@@ -14,6 +14,24 @@ static func crowded(texture: Texture2D, cap := HIT_CAP) -> bool:
 	return _live.get(texture.get_instance_id(), 0) >= cap
 
 
+## Dźwięk niezależny od węzła, który go wywołał: odtwarzacz trafia do sceny (nie do `from`), więc gra do końca,
+## nawet gdy przedmiot, potwór albo boss zaraz znika (dawniej np. podniesienie legendy urywało się po 1 s).
+## Gra też przy zatrzymanej grze (PROCESS_MODE_ALWAYS) - okno zwycięstwa pauzuje grę zaraz po ryku ginącego bossa.
+## Odtwarzacz usuwa się sam po skończeniu. Zwraca odtwarzacz.
+static func sound(from: Node, stream: AudioStream, volume_db := 0.0, pitch := 1.0) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.volume_db = volume_db
+	player.pitch_scale = pitch
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
+	var tree := from.get_tree()
+	var host: Node = tree.current_scene if tree.current_scene else tree.root
+	host.add_child(player)
+	player.play()
+	player.finished.connect(player.queue_free)
+	return player
+
+
 ## Domyślny limit drobnych efektów trafień jednego rodzaju naraz (`crowded`).
 const HIT_CAP := 40
 

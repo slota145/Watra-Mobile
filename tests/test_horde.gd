@@ -259,6 +259,7 @@ func _test_horde() -> void:
 	# tryb deweloperski: nieśmiertelność - zdrowie wraca do pełna, licznik zgonów
 	var game0: Node = root.get_node("Game")
 	arena._open_menu()
+	arena.pause_menu.dev_toggle.button_pressed = true  # tryb deweloperski domyślnie wyłączony
 	arena.pause_menu.dev.immortal_toggle.button_pressed = true
 	arena.pause_menu.close()
 	_check(game0.dev_immortal and hero.immortal and arena.deaths_label.visible, "pauza włącza nieśmiertelność, widać licznik zgonów")
