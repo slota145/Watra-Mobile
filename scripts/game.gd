@@ -178,6 +178,9 @@ var _dirty := false
 var left_handed := false
 ## Gest ręką postaci przy ataku (prototyp - porównanie wersji z gestem i bez).
 var gesture := true
+## Tryb deweloperski włączony w ustawieniach (pauza; domyślnie wyłączony - decyzja autora 15.12.2026). Bez niego
+## pauza nie pokazuje okna deweloperskiego, a ułatwienia postaci (nieśmiertelność, poziomy, statystyki) nie działają.
+var dev_mode := false
 ## Język gry (kod z Lang.LANGUAGES); "" - jeszcze niewybrany: menu pokazuje wtedy wybór języka (LanguagePicker).
 var language := ""
 ## Auto atak: umiejętność spod dużego przycisku (zwykle zwykły cios) rusza sama, gdy potwór jest w zasięgu.
@@ -239,6 +242,7 @@ func load_settings() -> void:
 	gesture = cfg.get_value("controls", "gesture", true)
 	auto_attack = cfg.get_value("controls", "auto_attack", false)
 	language = str(cfg.get_value("general", "language", ""))
+	dev_mode = bool(cfg.get_value("general", "dev_mode", false))
 	last_character = str(cfg.get_value("characters", "last", ""))
 	auto_sell_common = cfg.get_value("items", "auto_sell_common", false)
 
@@ -249,6 +253,7 @@ func save_settings() -> void:
 	cfg.set_value("controls", "gesture", gesture)
 	cfg.set_value("controls", "auto_attack", auto_attack)
 	cfg.set_value("general", "language", language)
+	cfg.set_value("general", "dev_mode", dev_mode)
 	cfg.set_value("characters", "last", last_character)
 	cfg.save(settings_path)
 	save_game()  # tryb deweloperski leży w zapisie postaci
@@ -262,9 +267,18 @@ func _read_filter(raw) -> void:
 		loot_filter.on = true
 
 
-## Tryb deweloperski postaci z zapisu (słownik `dev`).
+## Włącza albo wyłącza tryb deweloperski (zapis w ustawieniach). Wyłączenie gasi ułatwienia obecnej postaci
+## (nieśmiertelność, wszystkie poziomy, licznik klatek, statystyki z suwaków); rzeczy dane skrótami zostają.
+func set_dev_mode(on: bool) -> void:
+	dev_mode = on
+	if not on:
+		_read_dev({})
+	save_settings()
+
+
+## Tryb deweloperski postaci z zapisu (słownik `dev`); bez włączonego trybu (`dev_mode`) ułatwienia są wyłączone.
 func _read_dev(raw) -> void:
-	var d: Dictionary = raw if raw is Dictionary else {}
+	var d: Dictionary = raw if raw is Dictionary and dev_mode else {}
 	dev_immortal = bool(d.get("immortal", false))
 	dev_all_levels = bool(d.get("all_levels", false))
 	dev_fps = bool(d.get("fps", false))

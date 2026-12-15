@@ -4,12 +4,15 @@ extends Control
 ## nowa kompilacja, a przycisk pobiera paczkę z grą (kilka MB zamiast całego apk).
 ## Przy pierwszym uruchomieniu (język niewybrany) najpierw wybór języka (LanguagePicker); przycisk języka pod „Graj”
 ## otwiera go ponownie, a po zmianie menu wczytuje się od nowa, żeby wszystkie napisy były w nowym języku.
+## „Twórcy” - okno CreditsWindow (autorzy, narzędzia, dźwięki, licencje silnika).
 
 ## „Graj” otwiera wybór postaci (CharacterSelect, wiele postaci); wybrana postać wchodzi do bazy (prototyp).
 const PROTOTYPE_SCENE := "res://scenes/prototype.tscn"
 
 var update_button: Button
 var language_button: Button
+var credits_button: Button
+var credits: CreditsWindow
 var characters: CharacterSelect
 var languages: LanguagePicker
 
@@ -36,6 +39,12 @@ func _ready() -> void:
 	language_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	language_button.pressed.connect(open_languages)
 	update_button.add_sibling(language_button)
+	credits_button = Button.new()
+	credits_button.text = tr("Twórcy")
+	credits_button.custom_minimum_size = Vector2(200, 44)
+	credits_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	credits_button.pressed.connect(open_credits)
+	language_button.add_sibling(credits_button)
 	if Game.language == "":
 		open_languages()
 	_show_version()
@@ -58,6 +67,14 @@ func _show_version() -> void:
 
 func _on_play() -> void:
 	characters.open()
+
+
+## Pokazuje okno „Twórcy” na cały ekran.
+func open_credits() -> void:
+	if credits == null:
+		credits = CreditsWindow.new()
+		$SafeArea.add_child(credits)
+	credits.open()
 
 
 ## Pokazuje wybór języka na cały ekran.
@@ -85,7 +102,9 @@ func _on_character(id: String) -> void:
 
 ## Przycisk „wstecz” na Androidzie: zamyka formularz albo wybór postaci (wybór języka - tylko gdy język już jest).
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and languages and languages.visible and Game.language != "":
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and credits and credits.visible:
+		credits.close()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST and languages and languages.visible and Game.language != "":
 		languages.visible = false
 	elif what == NOTIFICATION_WM_GO_BACK_REQUEST and characters and characters.visible:
 		if characters.form.visible:

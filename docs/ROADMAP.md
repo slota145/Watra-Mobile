@@ -35,10 +35,7 @@ tempo poziomów, trudność (siła +20%/poziom, obrażenia x1,5, gęściej, boss
 Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustalenia; każdy punkt to osobna sesja.
 
 - [x] **Wybór języka na starcie** i **pełne tłumaczenie** - zrobione 15.12.2026 (`docs/historia.md`).
-- [ ] **Twórcy (credits):** ekran z menu - autor, Claude (Anthropic), narzędzia (Godot - licencja MIT wymaga wzmianki,
-  SpriteKiln, PixelLab, grafiki z Watry), czcionki i dźwięki z licencjami. Sprawdzić licencje wszystkich zasobów.
-- [ ] **Tryb deweloperski:** w wersji publicznej domyślnie wyłączony, włączany w opcjach, żeby gracze mogli testować.
-  Dziś wybiera się go przy tworzeniu postaci (`ch.dev`).
+- [x] **Twórcy (credits)** i **tryb deweloperski w opcjach** - zrobione 15.12.2026 (`docs/historia.md`).
 - [ ] **Ładne menu główne:** nowy wygląd ekranu startowego (szczegóły do ustalenia z autorem).
 - [ ] **Ucięte dźwięki:** przegląd wszystkich dźwięków (27 plików) - które kończą się nagle albo urywają w grze.
 - [ ] **Wersja w przeglądarce:** eksport Web (bez wielu wątków, żeby działał na itch.io bez ustawień), sprawdzenie

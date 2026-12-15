@@ -35,6 +35,8 @@ func _run() -> void:
 	game.shared_stash_path = SHARED
 	game.legacy_path = LEGACY
 	game.save_path = "user://test_savegame.json"  # ustawienia testowe
+	game.dev_mode = true  # ułatwienia trybu deweloperskiego zapisane w postaci działają tylko z włączonym trybem
+	game.save_settings()  # (wybór postaci wczytuje ustawienia od nowa)
 	_clean()
 	_test_slots(game)
 	_test_migrate(game)

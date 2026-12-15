@@ -2,6 +2,8 @@ extends SceneTree
 ## Test okna trybu deweloperskiego (DevWindow): przycisk w pauzie, statystyki suwakami zamiast przedmiotów (z sufitami,
 ## obrażenia broni, ↺ i „wszystkie z przedmiotów”, zapis w ustawieniach), poziom postaci ustawiany wprost,
 ## wszystkie poziomy lochu bez przebijania (Game.unlocked_level, wybór poziomu ze skokami o 10), „wstecz” zamyka okno.
+## Przełącznik trybu w pauzie (Game.dev_mode, domyślnie wyłączony): bez niego nie ma przycisku okna, a wyłączenie
+## gasi ułatwienia postaci; postać wczytana bez trybu nie ma ułatwień z zapisu.
 
 var _failed := 0
 
@@ -20,6 +22,10 @@ func _check(ok: bool, what: String) -> void:
 func _run() -> void:
 	var game: Node = root.get_node("Game")
 	DirAccess.remove_absolute(game.save_path)
+	DirAccess.remove_absolute(game.settings_path)
+	game.load_settings()
+	_check(not game.dev_mode, "tryb deweloperski domyślnie wyłączony")
+	game.dev_mode = true
 	game.load_game()
 	game.dev_stats = {}
 	game.dev_all_levels = false
@@ -27,6 +33,7 @@ func _run() -> void:
 	_test_data(game)
 	await _test_window(game)
 	await _test_levels(game)
+	await _test_switch(game)
 	game.dev_stats = {}
 	game.dev_all_levels = false
 	DirAccess.remove_absolute(game.settings_path)
@@ -121,5 +128,36 @@ func _test_levels(game: Node) -> void:
 	arena.open_picker()
 	_check(picker.max_level == 1 and not picker.plus10_button.visible, "bez trybu: 1 poziom, bez skoków o 10")
 	picker.close()
+	arena.queue_free()
+	await process_frame
+
+
+## Przełącznik w pauzie: wyłączony chowa przycisk okna i gasi ułatwienia; zapis w ustawieniach; wczytanie bez trybu.
+func _test_switch(game: Node) -> void:
+	var arena: Node = load("res://scenes/horde.tscn").instantiate()
+	root.add_child(arena)
+	await process_frame
+	arena.horde_spawner.running = false
+	var menu: PauseMenu = arena.pause_menu
+	arena._open_menu()
+	_check(menu.dev_toggle.button_pressed and menu.dev_button.visible and not menu.dev_note.visible,
+			"tryb włączony: przycisk okna, bez dopisku")
+	game.dev_immortal = true
+	game.dev_set_stat("hp", 500.0)
+	menu.dev_toggle.button_pressed = false
+	_check(not game.dev_mode and not menu.dev_button.visible and menu.dev_note.visible, "wyłączenie chowa przycisk okna")
+	_check(not game.dev_immortal and game.dev_stats.is_empty(), "wyłączenie gasi nieśmiertelność i statystyki")
+	var cfg := ConfigFile.new()
+	cfg.load(game.settings_path)
+	_check(cfg.get_value("general", "dev_mode", true) == false, "tryb zapisany w ustawieniach")
+	menu.close()
+	await process_frame
+	_check(not arena.hero.immortal, "postać traci nieśmiertelność po zamknięciu pauzy")
+	game.dev_mode = true
+	game.dev_immortal = true
+	game.save_game()
+	game.dev_mode = false
+	game.load_game()
+	_check(not game.dev_immortal, "postać wczytana bez trybu - bez ułatwień z zapisu")
 	arena.queue_free()
 	await process_frame

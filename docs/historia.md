@@ -2,6 +2,23 @@
 
 Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie czytaj w całości.
 
+## 15.12.2026 - Wydanie na itch.io: tryb deweloperski w opcjach i okno „Twórcy”
+
+- **Tryb deweloperski domyślnie wyłączony** (decyzja autora): `Game.dev_mode` (`[general] dev_mode` w `settings.cfg`,
+  domyślnie false), `Game.set_dev_mode`. W pauzie przełącznik „Tryb deweloperski” z dopiskiem, co daje; przycisk
+  „Okno deweloperskie” (DevWindow) widać tylko przy włączonym trybie (`PauseMenu._sync_dev`). Wyłączenie gasi
+  ułatwienia obecnej postaci (nieśmiertelność, wszystkie poziomy, licznik klatek, statystyki z suwaków; rzeczy dane
+  skrótami zostają), a postać wczytana bez trybu nie ma ułatwień z zapisu (`Game._read_dev`). Uwaga: po aktualizacji
+  autor musi raz włączyć tryb w pauzie, a nieśmiertelność itp. ustawić od nowa. Testy: `test_dev.gd` (przełącznik),
+  `test_characters.gd` włącza tryb.
+- **Okno „Twórcy”** `scripts/ui/credits_window.gd` (`CreditsWindow`, na wzór okna z Watry, przycisk pod „Język” w menu):
+  autor (Krzysztof Słota), Claude (Anthropic), grafika (Watra, SpriteKiln, PixelLab, rysowane w kodzie), dźwięki CC0
+  (Kenney, qubodup, Ben Jaszczak i Brian Nelson, lentikula - źródła z Watry: `assets/sfx/LICENSE_Kenney.txt`,
+  `sfx_src/hits/ZRODLA.md`; kopia licencji Kenneya w `assets/watra/LICENSE_Kenney.txt`), silnik Godot (licencja MIT -
+  wymagana wzmianka), testerzy. „Licencje silnika” - pełne licencje Godota i składników (`Engine.get_license_text`,
+  `get_copyright_info`, `get_license_info`; `CreditsWindow.reflow` łączy wiersze łamane co 80 znaków w akapity).
+  Nazwy własne w `translations/pomijane.txt`. Test `tests/test_credits.gd`.
+
 ## 15.12.2026 - Wydanie na itch.io: wybór języka i pełne tłumaczenie na angielski
 
 - **Wybór języka:** `Game.language` (`[general] language` w `settings.cfg`, "" - niewybrany), `Game.set_language`;
