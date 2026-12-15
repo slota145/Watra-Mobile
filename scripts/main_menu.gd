@@ -2,12 +2,16 @@ extends Control
 ## Ekran startowy: tytuł, hasło gry, „Graj” (prototyp walki), aktualizacja wersji testowej i numer wersji.
 ## „Aktualizuj” pojawia się tylko w wyeksportowanej grze (Updater.enabled): menu samo sprawdza, czy jest
 ## nowa kompilacja, a przycisk pobiera paczkę z grą (kilka MB zamiast całego apk).
+## Przy pierwszym uruchomieniu (język niewybrany) najpierw wybór języka (LanguagePicker); przycisk języka pod „Graj”
+## otwiera go ponownie, a po zmianie menu wczytuje się od nowa, żeby wszystkie napisy były w nowym języku.
 
 ## „Graj” otwiera wybór postaci (CharacterSelect, wiele postaci); wybrana postać wchodzi do bazy (prototyp).
 const PROTOTYPE_SCENE := "res://scenes/prototype.tscn"
 
 var update_button: Button
+var language_button: Button
 var characters: CharacterSelect
+var languages: LanguagePicker
 
 @onready var _play: Button = %Play
 @onready var _version: Label = %Version
@@ -25,6 +29,15 @@ func _ready() -> void:
 	update_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	update_button.pressed.connect(_on_update_pressed)
 	_play.add_sibling(update_button)
+	language_button = Button.new()
+	language_button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED  # wzór tłumaczony niżej
+	language_button.text = tr("Język: %s") % Lang.LANGUAGES.get(Lang.current(), "")
+	language_button.custom_minimum_size = Vector2(200, 44)
+	language_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	language_button.pressed.connect(open_languages)
+	update_button.add_sibling(language_button)
+	if Game.language == "":
+		open_languages()
 	_show_version()
 	Updater.state_changed.connect(_on_update_state)
 	_on_update_state(Updater.state)
@@ -47,14 +60,34 @@ func _on_play() -> void:
 	characters.open()
 
 
+## Pokazuje wybór języka na cały ekran.
+func open_languages() -> void:
+	if languages == null:
+		languages = LanguagePicker.new()
+		languages.chosen.connect(_on_language)
+		$SafeArea.add_child(languages)
+	languages.visible = true
+
+
+## Wybrany język: zapis i ponowne wczytanie menu (napisy ustawione w kodzie same się nie zmienią).
+func _on_language(code: String) -> void:
+	var changed := code != Lang.current()
+	Game.set_language(code)
+	languages.visible = false
+	if changed:
+		get_tree().reload_current_scene()
+
+
 func _on_character(id: String) -> void:
 	Game.select_character(id)
 	Game.change_scene(PROTOTYPE_SCENE)
 
 
-## Przycisk „wstecz” na Androidzie: zamyka formularz albo wybór postaci.
+## Przycisk „wstecz” na Androidzie: zamyka formularz albo wybór postaci (wybór języka - tylko gdy język już jest).
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST and characters and characters.visible:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST and languages and languages.visible and Game.language != "":
+		languages.visible = false
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST and characters and characters.visible:
 		if characters.form.visible:
 			characters.form.visible = false
 		else:

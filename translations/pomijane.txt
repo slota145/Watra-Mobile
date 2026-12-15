@@ -2,3 +2,5 @@ English
 Polski
 Watra
 Wersja
+Wybierz język\nChoose language
+Zmienisz go później w menu.\nYou can change it later in the menu.
