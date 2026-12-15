@@ -2,6 +2,19 @@
 
 Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie czytaj w całości.
 
+## 15.12.2026 - Wydanie na itch.io: ładny hub - gród Ostoi
+
+- Baza to teraz gród Ostoi w dzień (decyzje autora: układ ze szkicu, dzień, na razie bez mieszkańców w ruchu).
+  Palisada z basztami i bramą na dole (od strony kukieł), w środku plac z Watrą, ścieżki do kuźni (kowal),
+  chaty kupca, magazynu (skrzynia), szałasu przy kamieniu run, targu z kramami i Czarnej Watry w rogu;
+  dookoła chaty, studnia, tablica ogłoszeń, pochodnie, wóz z koniem, kury, ule, drewno, beczki i worki.
+- Grafiki z wioski Watry (`assets/village`), sklejone narzędziem `tools/hub_art.py` w kilkadziesiąt obrazów
+  (`assets/hub/` + `layout.json` - pozycje i przeszkody), żeby słabszy telefon nie liczył setek węzłów.
+- `scripts/proto/proto_hub.gd` buduje gród w bazie: ziemię, budynki w y-sort, przeszkody postaci, a postać chodzi
+  tylko w palisadzie (`hero.bounds`). Postacie bazy przestawione w nowe miejsca (`arena.gd`).
+- Test `tests/test_hub.gd` (podejście do każdej postaci wolne, postać dochodzi do Watry i kowala), zrzuty
+  `tools/hub_shots.gd`.
+
 ## 15.12.2026 - bot do pomiaru balansu i trzy błędy, które znalazł
 
 - **Prośba autora:** przed wydaniem na itch.io prześledzić balans - początek nie za trudny, a później postać bez

@@ -342,7 +342,8 @@ func _test_new_stats(game: Node) -> void:
 	await process_frame
 	hp = e.hp
 	weapon._deal(e, 10, hero.global_position, Skills.STRIKE)
-	_check(e.hp == hp - 12, "przeciw elitom +20%% (%d)" % (hp - e.hp))
+	# 10 x 1,2 (premia) x 1,25 (zwykłe cięcie w elity i bossów - ProtoWeapon.STRIKE_TOUGH) = 15
+	_check(e.hp == hp - 15, "przeciw elitom +20%% (%d)" % (hp - e.hp))
 	hero.hp = 50
 	horde._heal_acc = 0.0
 	g.take_damage(100000, hero.global_position)

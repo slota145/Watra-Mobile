@@ -37,7 +37,7 @@ Wczesna wersja gry na itch.io, żeby zebrać opinie graczy. Kolejność do ustal
 - [x] **Wybór języka na starcie** i **pełne tłumaczenie** - zrobione 15.12.2026 (`docs/historia.md`).
 - [x] **Twórcy (credits)** i **tryb deweloperski w opcjach** - zrobione 15.12.2026 (`docs/historia.md`).
 - [x] **Ładne menu główne** - zrobione 15.12.2026 (`docs/historia.md`).
-- [ ] **Ładny hub (baza):** przed udostępnieniem (prośba autora 15.12.2026) - szczegóły do ustalenia z autorem.
+- [x] **Ładny hub (baza):** zrobione 15.12.2026 - gród Ostoi w dzień (szczegóły w `historia.md`).
   Watra ma 196 grafik wioski (`assets/village/`: chaty, kuźnia, kaplica, palisada z wieżami, stragany, drobiazgi).
 - [ ] **Przegląd balansu** (prośba autora 15.12.2026): początek nie za trudny, a później postać bez przedmiotów,
   kamieni itp. nie może przechodzić lochów. Pomiary botem `tools/balance_sim.gd` (tabela `tools/balance_table.py`);
