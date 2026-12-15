@@ -1,13 +1,14 @@
 extends SceneTree
 ## Zrzuty do galerii strony na itch.io: postać „w połowie gry” (30. poziom, umiejętności w miejscach, założony łup),
 ## tłum potworów i czary w ruchu. Jedna scena na uruchomienie (można puścić kilka naraz).
-## Użycie: SCRIPT=tools/itch_shots.gd tools/screenshot.sh <prefiks> <scena>
+## Użycie: SCRIPT=tools/itch_shots.gd tools/screenshot.sh <prefiks> <scena> [język: pl/en, domyślnie pl]
 ## Sceny: grod (gród Ostoi), horda (gobliny i Młynek miecza), ogien (Wulkaniczne równiny, glewia ognia),
 ## zmij (Żmij Gorynycz zionie), kosciej (Wieża Kościeja, Słoneczna włócznia), postac (okno „Postać” z łupem).
 ## Plik: <prefiks>_<scena>.png (bez podpowiedzi sterowania)
 
 var _prefix := "/tmp/itch"
 var _scene := "grod"
+var _lang := "pl"
 
 
 func _initialize() -> void:
@@ -16,6 +17,8 @@ func _initialize() -> void:
 		_prefix = args[0]
 	if args.size() > 1:
 		_scene = args[1]
+	if args.size() > 2:
+		_lang = args[2]
 	root.get_node("Game").save_path = "user://itch_shots_%s.json" % _scene
 	_run.call_deferred()
 
@@ -52,7 +55,7 @@ func _hero(game: Node, weapon: String, level: int) -> void:
 ## Ukrywa podpowiedź sterowania z bazy (na zrzucie do sklepu zbędna).
 func _hide_hint(n: Node) -> void:
 	for c in n.get_children():
-		if c is Label and (c as Label).text.begins_with(tr("Przeciągnij palcem")):
+		if c is Label and ((c as Label).text.begins_with("Przeciągnij palcem") or (c as Label).text.begins_with("Drag your finger")):
 			c.visible = false
 		_hide_hint(c)
 
@@ -85,6 +88,8 @@ func _rings(radii: Array, per: int) -> Array:
 func _run() -> void:
 	seed(7)
 	var game: Node = root.get_node("Game")
+	game.language = _lang  # bez zapisu w ustawieniach
+	Lang.set_language(_lang)
 	match _scene:
 		"grod":
 			_hero(game, "sword", 12)

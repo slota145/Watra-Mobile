@@ -8,7 +8,8 @@ Szczegóły zrobionych punktów: pliki, funkcje, liczby. Przeszukuj grepem, nie 
   z ogniem - z logo Watry, powiększony 2x piksel w piksel.
 - 6 zrzutów do galerii (`docs/itch/zrzut_*.png`, narzędzie `tools/itch_shots.gd`): gród Ostoi, horda goblinów
   z Młynkiem i widmowymi ostrzami, Wulkaniczne równiny z glewią ognia, Żmij Gorynycz zionący na postać z kataną,
-  Wieża Kościeja z deszczem włóczni, okno „Postać” z łupem. Postać „w połowie gry” (30. poziom, umiejętności, łup).
+  Wieża Kościeja z deszczem włóczni, okno „Postać” z łupem; ten sam zestaw z angielskimi napisami
+  (`zrzut_en_*.png`, prośba autora). Postać „w połowie gry” (30. poziom, umiejętności, łup).
 - Paczka do przeglądarki zbudowana od nowa (z grodem) i sprawdzona w Chromium; instrukcja w `docs/ITCH.md`.
 
 ## 15.12.2026 - Wydanie na itch.io: ładny hub - gród Ostoi

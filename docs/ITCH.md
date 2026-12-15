@@ -19,7 +19,7 @@ wyłączony (`Updater`); zapis w przeglądarce (IndexedDB), także przy przejśc
 
 - Okładka: `python tools/itch_cover.py` (tło menu z logo, pas z grodem, powiększenie 2x bez rozmycia).
 - Zrzuty: `SCRIPT=tools/itch_shots.gd tools/screenshot.sh <prefiks> <scena>`, sceny `grod`, `horda`, `ogien`,
-  `zmij`, `kosciej`, `postac` (postać na 30. poziomie z umiejętnościami i łupem, tłum, czary w ruchu) - gotowe
+  `zmij`, `kosciej`, `postac`, trzeci argument - język `pl`/`en` (postać na 30. poziomie z umiejętnościami i łupem, tłum, czary w ruchu) - gotowe
   w `docs/itch/`. Po większych zmianach wyglądu gry warto je zrobić od nowa.
 
 ## Wgranie na itch.io (autor, krok po kroku)
@@ -47,7 +47,9 @@ wyłączony (`Updater`); zapis w przeglądarce (IndexedDB), także przy przejśc
    Języki: polski i angielski.
 7. **Cover image:** `docs/itch/okladka.png` (630x500). **Screenshots:** `docs/itch/zrzut_1_grod.png` …
    `zrzut_6_postac.png` w tej kolejności (gród, horda goblinów, Wulkaniczne równiny, Żmij Gorynycz, Wieża Kościeja,
-   okno „Postać”). Pliki pobierzesz z GitHuba (folder `docs/itch`, plik -> przycisk „Download raw file”) albo
+   okno „Postać”) - napisy po polsku; ten sam zestaw z angielskimi napisami: `zrzut_en_1_grod.png` …
+   `zrzut_en_6_postac.png`. Propozycja: najpierw angielskie (itch.io odwiedza głównie świat anglojęzyczny), po nich
+   2-3 polskie, np. gród i Żmij. Pliki pobierzesz z GitHuba (folder `docs/itch`, plik -> przycisk „Download raw file”) albo
    z własnego klonu po `aktualizuj.ps1`.
 8. **Community:** „Comments” - włączone, żeby gracze mogli pisać opinie.
 9. **Visibility & access:** na początek **„Restricted”** (widzą tylko osoby z linkiem) albo **„Draft”** do sprawdzenia;
